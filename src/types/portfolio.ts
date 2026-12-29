@@ -2,7 +2,7 @@ export type ProjectCategory =
   | 'All'
   | 'Professional'
   | 'Full-Stack'
-  | 'Frontend & Extension';
+  | 'Extension & UI';
 
 export type ProjectOriginType =
   | 'Professional Production'
@@ -18,6 +18,16 @@ export type ProjectVisualKind =
   | 'zeecare'
   | 'swiftcart'
   | 'cashflowcanvas';
+
+export type ProjectPastelTheme =
+  | 'lavender'
+  | 'yellow'
+  | 'lime'
+  | 'coral'
+  | 'mint'
+  | 'sky'
+  | 'peach'
+  | 'butter';
 
 export interface ProjectChallenge {
   challenge: string;
@@ -40,16 +50,19 @@ export interface ProjectItem {
   number: string;
   title: string;
   subtitle: string;
+  categoryLabel: string;
   category: Exclude<ProjectCategory, 'All'>;
   projectType: ProjectOriginType;
   featured: boolean;
   role: string;
   description: string;
+  highlights?: string[];
   tech: string[];
   demoUrl?: string;
   githubUrl?: string;
   screenshotUrl?: string;
   visualKind: ProjectVisualKind;
+  pastelTheme: ProjectPastelTheme;
   caseStudy: ProjectCaseStudy;
 }
 
@@ -67,6 +80,7 @@ export interface ExperienceItem {
   employmentType: string;
   location: string;
   summary: string;
+  dotColor: string;
   technologies: string[];
   responsibilities: string[];
   contributions: string[];
@@ -77,7 +91,7 @@ export interface ExperienceItem {
 export interface SkillCategory {
   id: string;
   title: string;
-  description: string;
+  accentColor: string;
   items: string[];
 }
 
@@ -85,7 +99,7 @@ export interface CapabilityItem {
   id: string;
   title: string;
   description: string;
-  highlights: string[];
+  pastelColor: string;
 }
 
 export interface EducationItem {

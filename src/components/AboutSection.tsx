@@ -1,162 +1,80 @@
 import { motion } from 'motion/react';
+import { ABOUT_CONTENT } from '../data/portfolio';
 import {
-  BookOpen,
-  Briefcase,
-  Code2,
-  Compass,
-  MapPin,
-  Puzzle,
-  Sparkles,
-} from 'lucide-react';
-import { ABOUT_CONTENT, PROFILE } from '../data/portfolio';
-import { SectionHeader } from './SectionHeader';
+  BrushstrokeBlob,
+  HandUnderline,
+  SparkleStar,
+} from './EditorialDoodles';
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="01 / ABOUT ME"
-          title="More Than Just Writing Code."
-          description="Building dependable, scalable software across modern frontend interfaces, backend APIs, and production databases."
-        />
-
-        {/* Bento Grid */}
-        <div className="grid gap-5 md:grid-cols-12">
-          {/* Professional Introduction */}
+    <section
+      id="about"
+      className="border-t border-ink/10 py-16 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+          {/* Left Column — Large Blue Serif Heading "About me!" */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45 }}
-            className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-7 shadow-card md:col-span-7 sm:p-8"
+            className="md:col-span-4"
           >
-            <div>
-              <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <Compass size={20} />
-              </div>
-              <h3 className="font-display text-xl font-bold text-text sm:text-2xl">
-                Professional Introduction
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-text-secondary">
-                {ABOUT_CONTENT.intro}
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-text-secondary">
-                {ABOUT_CONTENT.philosophy}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
-              <span className="rounded-lg bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-text">
-                2.5+ Years Production Experience
+            <span className="font-hand text-2xl font-bold text-coral -rotate-2 inline-block">
+              a quick intro
+            </span>
+            <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight text-royal sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
+              <span className="relative inline-block">
+                About me!
+                <HandUnderline
+                  className="mt-1.5 h-3.5 w-full"
+                  color="#FF6B61"
+                  variant="wave"
+                />
               </span>
-              <span className="rounded-lg bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-text">
-                REST APIs &amp; Databases
-              </span>
-              <span className="rounded-lg bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-text">
-                Clean Architecture
-              </span>
-            </div>
+            </h2>
           </motion.div>
 
-          {/* Technical Specialization & Experience Summary */}
+          {/* Center Column — Editorial Narrative */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-7 shadow-card md:col-span-5 sm:p-8"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="md:col-span-5"
           >
-            <div>
-              <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <Code2 size={20} />
-              </div>
-              <h3 className="font-display text-xl font-bold text-text">
-                Technical Specialization
-              </h3>
-              <p className="mt-3.5 text-sm leading-relaxed text-text-secondary sm:text-base">
-                {ABOUT_CONTENT.specialization}
-              </p>
-            </div>
-
-            <div className="mt-6 rounded-2xl border border-border bg-surface-subtle p-4">
-              <div className="flex items-center gap-2.5">
-                <Briefcase size={16} className="text-accent" />
-                <span className="font-display text-sm font-bold text-text">
-                  Professional Experience
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-text-secondary sm:text-sm">
-                Progressed from frontend internship at ProjectTree to Full-Stack
-                Intern and Full-Stack Developer at FlexTeam shipping live SaaS
-                and commerce applications.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Location */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="rounded-3xl border border-border bg-surface p-7 shadow-card md:col-span-4"
-          >
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-              <MapPin size={19} />
-            </div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
-              Location
-            </div>
-            <h3 className="mt-1 font-display text-lg font-bold text-text">
-              {PROFILE.location}
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-              Open to full-time software engineering opportunities, remote
-              collaborations, and on-site engineering teams.
+            <p className="text-base leading-[1.75] font-medium text-ink/90 sm:text-lg">
+              {ABOUT_CONTENT.statement}
             </p>
           </motion.div>
 
-          {/* Problem-Solving Mindset */}
+          {/* Right Column — Lavender Brushstroke Backdrop with Handwritten Mantra */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: 0.14 }}
-            className="rounded-3xl border border-border bg-surface p-7 shadow-card md:col-span-4"
+            initial={{ opacity: 0, scale: 0.95, rotate: 2 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: -1.5 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.48, delay: 0.14 }}
+            className="relative mx-auto flex w-full max-w-[280px] items-center justify-center py-8 md:col-span-3 md:max-w-none"
           >
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-              <Puzzle size={19} />
+            <BrushstrokeBlob
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="#DCD6F5"
+            />
+            <SparkleStar
+              className="pointer-events-none absolute top-2 right-3 h-7 w-7"
+              color="#F8DC65"
+            />
+            <div className="relative z-10 px-6 py-4 text-center">
+              <p className="font-hand text-3xl leading-[1.12] font-bold text-royal sm:text-4xl">
+                {ABOUT_CONTENT.mantraLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
             </div>
-            <h3 className="font-display text-lg font-bold text-text">
-              Problem-Solving Mindset
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-              {ABOUT_CONTENT.mindset}
-            </p>
-          </motion.div>
-
-          {/* Continuous Learning */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-            className="rounded-3xl border border-border bg-surface p-7 shadow-card md:col-span-4"
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <BookOpen size={19} />
-              </div>
-              <Sparkles size={16} className="text-accent" />
-            </div>
-            <h3 className="font-display text-lg font-bold text-text">
-              Continuous Learning
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-              Regularly exploring modern React/Next.js patterns, ORM tooling
-              like Prisma, automated testing, and scalable backend design.
-            </p>
           </motion.div>
         </div>
       </div>

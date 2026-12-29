@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
-  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
+  Download,
   Github,
   Linkedin,
   Loader2,
   Mail,
-  MapPin,
-  Phone,
   Send,
+  X,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { DoodleAsterisk, SparkleStar } from './EditorialDoodles';
 
 interface FormValues {
   name: string;
@@ -43,11 +43,25 @@ const INITIAL_VALUES: FormValues = {
 };
 
 export function ContactSection() {
+  const [modalOpen, setModalOpen] = useState(false);
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
+  const [submitState, setSubmitState] = useState<SubmitState>({
+    status: 'idle',
+  });
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen]);
 
   const validate = (data: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -144,13 +158,14 @@ export function ContactSection() {
       setSubmitState({
         status: 'success',
         message:
-          data.message || 'Message sent successfully. Thank you for reaching out!',
+          data.message ||
+          'Message sent successfully. Thank you for reaching out!',
       });
     } catch {
       setSubmitState({
         status: 'error',
         message:
-          'Could not reach the mail server. Please ensure the backend server is running or use your email app directly.',
+          'Could not reach the mail server. You can send your message directly via your email app below.',
         fallbackMailto: buildMailtoUrl(payload),
       });
     } finally {
@@ -170,324 +185,380 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Wide Pastel Yellow Brushstroke-Style Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45 }}
-          className="overflow-hidden rounded-3xl border border-border bg-contrast-bg p-6 text-contrast-text shadow-card sm:p-10 lg:p-12"
+          className="relative overflow-hidden rounded-[2.5rem] border-2 border-ink bg-yellow px-6 py-12 text-center sticker-shadow sm:px-12 sm:py-16"
         >
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-            {/* Left Info Column */}
-            <div className="flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                  <span className="h-1.5 w-1.5 rounded-full bg-status-ok" />
-                  <span>06 / GET IN TOUCH · {PROFILE.availability}</span>
-                </div>
+          {/* Decorative Organic Brushstroke Accents */}
+          <svg
+            viewBox="0 0 1200 320"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+          >
+            <path
+              d="M-30 60 C 190 10, 420 90, 680 34 C 900 -10, 1080 55, 1240 20"
+              stroke="#FAF7F0"
+              strokeWidth="44"
+              strokeLinecap="round"
+            />
+            <path
+              d="M-20 275 C 240 220, 520 315, 810 250 C 980 215, 1110 270, 1230 240"
+              stroke="#C5E65B"
+              strokeWidth="36"
+              strokeLinecap="round"
+            />
+          </svg>
 
-                <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
-                  Let&apos;s Build Something Great Together.
-                </h2>
+          <SparkleStar
+            className="pointer-events-none absolute top-6 left-6 h-8 w-8 hidden sm:block"
+            color="#FFFFFF"
+          />
+          <DoodleAsterisk
+            className="pointer-events-none absolute right-8 bottom-6 h-8 w-8 hidden sm:block"
+            color="#1746D1"
+          />
 
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-contrast-muted sm:text-base">
-                  I&apos;m currently open to Full-Stack Developer opportunities
-                  and exciting software development projects. Feel free to reach
-                  out to discuss potential opportunities or collaborations.
-                </p>
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <span className="inline-block rounded-full border border-ink/20 bg-paper px-4 py-1 font-hand text-xl font-bold text-royal -rotate-1">
+              let&apos;s collaborate
+            </span>
 
-                <div className="mt-8 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent">
-                        <Mail size={18} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-contrast-muted">
-                          Email
-                        </div>
-                        <a
-                          href={`mailto:${PROFILE.email}`}
-                          className="block truncate text-sm font-medium text-contrast-text hover:underline"
-                        >
-                          {PROFILE.email}
-                        </a>
-                      </div>
-                    </div>
+            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
+              Have a project in mind?
+              <span className="block text-royal">
+                Let&apos;s build something amazing together!
+              </span>
+            </h2>
 
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-contrast-text transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    >
-                      {copiedEmail ? (
-                        <>
-                          <Check size={13} className="text-status-ok" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={13} />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent">
-                        <Phone size={18} />
-                      </div>
-                      <div>
-                        <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-contrast-muted">
-                          Phone
-                        </div>
-                        <div className="text-sm font-medium text-contrast-text">
-                          {PROFILE.phone}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent">
-                        <MapPin size={18} />
-                      </div>
-                      <div>
-                        <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-contrast-muted">
-                          Location
-                        </div>
-                        <div className="text-sm font-medium text-contrast-text">
-                          {PROFILE.location}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3 pt-4">
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-contrast-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <Linkedin size={16} />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={14} />
-                </a>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-contrast-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <Github size={16} />
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+            {/* Primary Royal Blue Button */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-royal px-8 py-4 text-base font-bold text-white sticker-shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-royal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-yellow"
+              >
+                <Send size={17} />
+                <span>Get In Touch</span>
+              </button>
             </div>
 
-            {/* Right Form Column */}
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="rounded-2xl border border-white/12 bg-white/[0.04] p-5 sm:p-7"
-            >
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block font-mono text-xs font-semibold uppercase tracking-wider text-contrast-muted"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    value={values.name}
-                    onChange={handleChange('name')}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'error-name' : undefined}
-                    placeholder="Your name"
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-contrast-text placeholder:text-contrast-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
-                  />
-                  {errors.name && (
-                    <p
-                      id="error-name"
-                      className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
-                    >
-                      <AlertCircle size={13} />
-                      <span>{errors.name}</span>
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block font-mono text-xs font-semibold uppercase tracking-wider text-contrast-muted"
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={values.email}
-                    onChange={handleChange('email')}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'error-email' : undefined}
-                    placeholder="you@example.com"
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-contrast-text placeholder:text-contrast-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
-                  />
-                  {errors.email && (
-                    <p
-                      id="error-email"
-                      className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
-                    >
-                      <AlertCircle size={13} />
-                      <span>{errors.email}</span>
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <label
-                  htmlFor="contact-subject"
-                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-contrast-muted"
-                >
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  value={values.subject}
-                  onChange={handleChange('subject')}
-                  aria-invalid={Boolean(errors.subject)}
-                  aria-describedby={errors.subject ? 'error-subject' : undefined}
-                  placeholder="Full-Stack role, project collaboration, or inquiry"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-contrast-text placeholder:text-contrast-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
-                />
-                {errors.subject && (
-                  <p
-                    id="error-subject"
-                    className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
-                  >
-                    <AlertCircle size={13} />
-                    <span>{errors.subject}</span>
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-4">
-                <label
-                  htmlFor="contact-message"
-                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-contrast-muted"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  value={values.message}
-                  onChange={handleChange('message')}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'error-message' : undefined}
-                  placeholder="Tell me about your team, project, or opportunity..."
-                  className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-contrast-text placeholder:text-contrast-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
-                />
-                {errors.message && (
-                  <p
-                    id="error-message"
-                    className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
-                  >
-                    <AlertCircle size={13} />
-                    <span>{errors.message}</span>
-                  </p>
-                )}
-              </div>
-
-              {submitState.status === 'success' && (
-                <div
-                  role="status"
-                  className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-3.5 text-xs leading-relaxed text-contrast-text"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      size={16}
-                      className="mt-0.5 shrink-0 text-emerald-400"
-                    />
-                    <div>
-                      <p className="font-semibold">{submitState.message}</p>
-                      <p className="mt-0.5 text-contrast-muted">
-                        Your message was delivered directly to {PROFILE.email}.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {submitState.status === 'error' && (
-                <div
-                  role="alert"
-                  className="mt-4 rounded-xl border border-red-400/40 bg-red-500/15 p-3.5 text-xs leading-relaxed text-contrast-text"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle
-                      size={16}
-                      className="mt-0.5 shrink-0 text-red-400"
-                    />
-                    <div>
-                      <p className="font-semibold">{submitState.message}</p>
-                      {submitState.fallbackMailto && (
-                        <p className="mt-1 text-contrast-muted">
-                          You can also{' '}
-                          <a
-                            href={submitState.fallbackMailto}
-                            className="font-semibold text-accent underline"
-                          >
-                            send via your default email app
-                          </a>
-                          .
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-solid px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-solid-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            {/* Direct Contact & Profile Links */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 py-2 text-xs font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" />
-                    <span>Sending Message...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={16} />
-                    <span>Send Message</span>
-                  </>
-                )}
-              </button>
-            </form>
+                <Linkedin size={15} className="text-royal" />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 py-2 text-xs font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+              >
+                <Github size={15} />
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 py-2 text-xs font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+              >
+                <Mail size={15} className="text-coral" />
+                <span>Email</span>
+              </a>
+
+              <a
+                href={PROFILE.resumeUrl}
+                download="Priyanshi-Kalsariya-Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 py-2 text-xs font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-royal hover:text-royal sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+              >
+                <Download size={15} className="text-royal" />
+                <span>Download Resume</span>
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Editorial Contact Modal (Preserves /api/contact SMTP Form) */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/45 p-4 backdrop-blur-xs"
+            onClick={() => setModalOpen(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-modal-title"
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border-2 border-ink bg-cream p-6 sticker-shadow sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-ink/12 pb-4">
+                <div>
+                  <span className="font-hand text-xl font-bold text-coral">
+                    say hello!
+                  </span>
+                  <h3
+                    id="contact-modal-title"
+                    className="font-display text-2xl font-extrabold text-royal sm:text-3xl"
+                  >
+                    Send a Message
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  aria-label="Close contact dialog"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 bg-paper text-ink transition-colors hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Direct Email Copy Bar */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-ink/15 bg-paper px-4 py-3">
+                <div className="flex min-w-0 items-center gap-2.5 text-sm font-semibold text-ink">
+                  <Mail size={16} className="shrink-0 text-coral" />
+                  <span className="truncate">{PROFILE.email}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-cream px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-royal hover:text-royal"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={13} className="text-royal" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-bold uppercase tracking-wider text-ink"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      value={values.name}
+                      onChange={handleChange('name')}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'error-name' : undefined}
+                      placeholder="Your name"
+                      className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/25"
+                    />
+                    {errors.name && (
+                      <p
+                        id="error-name"
+                        className="mt-1 flex items-center gap-1 text-xs font-medium text-coral"
+                      >
+                        <AlertCircle size={12} />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-bold uppercase tracking-wider text-ink"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      value={values.email}
+                      onChange={handleChange('email')}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={
+                        errors.email ? 'error-email' : undefined
+                      }
+                      placeholder="you@example.com"
+                      className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/25"
+                    />
+                    {errors.email && (
+                      <p
+                        id="error-email"
+                        className="mt-1 flex items-center gap-1 text-xs font-medium text-coral"
+                      >
+                        <AlertCircle size={12} />
+                        <span>{errors.email}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-bold uppercase tracking-wider text-ink"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    value={values.subject}
+                    onChange={handleChange('subject')}
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={
+                      errors.subject ? 'error-subject' : undefined
+                    }
+                    placeholder="Full-Stack role, project inquiry, or collaboration"
+                    className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/25"
+                  />
+                  {errors.subject && (
+                    <p
+                      id="error-subject"
+                      className="mt-1 flex items-center gap-1 text-xs font-medium text-coral"
+                    >
+                      <AlertCircle size={12} />
+                      <span>{errors.subject}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-bold uppercase tracking-wider text-ink"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    value={values.message}
+                    onChange={handleChange('message')}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={
+                      errors.message ? 'error-message' : undefined
+                    }
+                    placeholder="Tell me about your team, project, or timeline..."
+                    className="mt-1.5 w-full resize-y rounded-xl border border-ink/20 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/25"
+                  />
+                  {errors.message && (
+                    <p
+                      id="error-message"
+                      className="mt-1 flex items-center gap-1 text-xs font-medium text-coral"
+                    >
+                      <AlertCircle size={12} />
+                      <span>{errors.message}</span>
+                    </p>
+                  )}
+                </div>
+
+                {submitState.status === 'success' && (
+                  <div
+                    role="status"
+                    className="rounded-xl border border-ink/20 bg-lime/55 p-3.5 text-xs font-medium text-ink"
+                  >
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2
+                        size={16}
+                        className="mt-0.5 shrink-0 text-royal"
+                      />
+                      <div>
+                        <p className="font-bold">{submitState.message}</p>
+                        <p className="mt-0.5 text-ink-muted">
+                          Delivered to {PROFILE.email}.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {submitState.status === 'error' && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-coral bg-coral/15 p-3.5 text-xs font-medium text-ink"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle
+                        size={16}
+                        className="mt-0.5 shrink-0 text-coral"
+                      />
+                      <div>
+                        <p className="font-bold">{submitState.message}</p>
+                        {submitState.fallbackMailto && (
+                          <p className="mt-1">
+                            You can also{' '}
+                            <a
+                              href={submitState.fallbackMailto}
+                              className="font-bold text-royal underline"
+                            >
+                              send via your email app
+                            </a>
+                            .
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-royal px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-royal-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

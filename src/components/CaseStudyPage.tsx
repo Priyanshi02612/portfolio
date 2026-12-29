@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import type { ProjectItem } from '../types/portfolio';
+import { HandUnderline } from './EditorialDoodles';
 import { ProjectPreviewFrame } from './ProjectPreviewFrame';
 
 interface CaseStudyPageProps {
@@ -35,8 +36,7 @@ export function CaseStudyPage({
   }, [project.id]);
 
   const currentIndex = PROJECTS.findIndex((p) => p.id === project.id);
-  const prevProject =
-    currentIndex > 0 ? PROJECTS[currentIndex - 1] : null;
+  const prevProject = currentIndex > 0 ? PROJECTS[currentIndex - 1] : null;
   const nextProject =
     currentIndex >= 0 && currentIndex < PROJECTS.length - 1
       ? PROJECTS[currentIndex + 1]
@@ -52,7 +52,7 @@ export function CaseStudyPage({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.3 }}
-      className="pt-28 pb-20 sm:pt-32 sm:pb-24"
+      className="pt-10 pb-20 sm:pt-14 sm:pb-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Top Back Navigation */}
@@ -60,21 +60,21 @@ export function CaseStudyPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
           >
             <ArrowLeft size={16} />
-            <span>Back to Projects</span>
+            <span>Back to Selected Work</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent-solid px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-royal px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-royal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
               >
-                <span>Live Project</span>
+                <span>Live Demo</span>
                 <ExternalLink size={15} />
               </a>
             )}
@@ -83,7 +83,7 @@ export function CaseStudyPage({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
               >
                 <Github size={15} />
                 <span>GitHub</span>
@@ -93,46 +93,53 @@ export function CaseStudyPage({
         </div>
 
         {/* Hero Header */}
-        <header className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-10">
+        <header className="rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-10">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-accent">
-              Project {project.number} · {project.projectType}
+            <span className="rounded-full border border-ink/20 bg-lavender px-3.5 py-1 text-xs font-bold text-royal">
+              Project #{project.number} · {project.categoryLabel}
             </span>
-            <span className="rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-text-secondary">
-              {project.subtitle}
+            <span className="rounded-full border border-ink/15 bg-cream px-3 py-1 text-xs font-semibold text-ink-muted">
+              {project.projectType}
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-            {project.title}
+          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-royal sm:text-5xl">
+            <span className="relative inline-block">
+              {project.title}
+              <HandUnderline
+                className="mt-1 h-3 w-full"
+                color="#FF6B61"
+                variant="wave"
+              />
+            </span>
           </h1>
 
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed font-medium text-ink/85 sm:text-lg">
             {caseStudy.overview}
           </p>
 
-          <div className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 border-t border-ink/12 pt-6 sm:grid-cols-3">
             <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
                 My Role
               </div>
-              <div className="mt-1 font-display text-sm font-bold text-text sm:text-base">
+              <div className="mt-1 font-display text-sm font-bold text-ink sm:text-base">
                 {project.role}
               </div>
             </div>
             <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
-                Project Type
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
+                Category
               </div>
-              <div className="mt-1 font-display text-sm font-bold text-text sm:text-base">
-                {project.projectType}
+              <div className="mt-1 font-display text-sm font-bold text-ink sm:text-base">
+                {project.categoryLabel}
               </div>
             </div>
             <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
                 Primary Stack
               </div>
-              <div className="mt-1 font-mono text-xs font-medium text-text sm:text-sm">
+              <div className="mt-1 text-xs font-bold text-royal sm:text-sm">
                 {project.tech.slice(0, 4).join(' · ')}
               </div>
             </div>
@@ -145,26 +152,26 @@ export function CaseStudyPage({
 
         {/* Problem & Proposed Solution */}
         <section className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-subtle text-text">
+          <div className="rounded-[2rem] border-2 border-ink bg-lavender/45 p-6 sticker-shadow sm:p-8">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/20 bg-paper text-ink">
               <Compass size={19} />
             </div>
-            <h2 className="mt-4 font-display text-xl font-bold text-text">
+            <h2 className="mt-4 font-display text-xl font-bold text-ink">
               Problem Statement
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-ink/85 sm:text-base">
               {caseStudy.problemStatement}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <div className="rounded-[2rem] border-2 border-ink bg-lime/45 p-6 sticker-shadow sm:p-8">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/20 bg-paper text-royal">
               <Sparkles size={19} />
             </div>
-            <h2 className="mt-4 font-display text-xl font-bold text-text">
+            <h2 className="mt-4 font-display text-xl font-bold text-ink">
               Proposed Solution
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-ink/85 sm:text-base">
               {caseStudy.proposedSolution}
             </p>
           </div>
@@ -172,24 +179,21 @@ export function CaseStudyPage({
 
         {/* MadChef Dedicated Payment & Cron Architecture Callout */}
         {isMadChef && (
-          <section className="mt-8 rounded-3xl border border-accent/35 bg-surface p-6 shadow-card sm:p-8">
+          <section className="mt-8 rounded-[2rem] border-2 border-ink bg-yellow/35 p-6 sticker-shadow sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/20 bg-paper text-royal">
                   <CreditCard size={19} />
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  <span className="font-hand text-lg font-bold text-coral">
                     Production Payment Architecture
                   </span>
-                  <h2 className="font-display text-xl font-bold text-text">
+                  <h2 className="font-display text-xl font-bold text-ink">
                     Stripe Payment Processing &amp; Automated Cron Workflows
                   </h2>
                 </div>
               </div>
-              <span className="rounded-lg border border-border bg-surface-subtle px-3 py-1 font-mono text-xs text-text-secondary">
-                Confidential Source Protected
-              </span>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -217,15 +221,15 @@ export function CaseStudyPage({
               ].map((block) => (
                 <div
                   key={block.step}
-                  className="rounded-2xl border border-border bg-surface-subtle p-4"
+                  className="rounded-2xl border border-ink/15 bg-paper p-4"
                 >
-                  <span className="font-mono text-xs font-bold text-accent">
+                  <span className="font-hand text-lg font-bold text-royal">
                     {block.step}
                   </span>
-                  <h3 className="mt-1.5 font-display text-sm font-bold text-text">
+                  <h3 className="mt-1 font-display text-sm font-bold text-ink">
                     {block.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                     {block.desc}
                   </p>
                 </div>
@@ -236,20 +240,20 @@ export function CaseStudyPage({
 
         {/* Key Features & Technical Implementation */}
         <section className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-text">
-              <Layers size={19} className="text-accent" />
+          <div className="rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-8">
+            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
+              <Layers size={19} className="text-royal" />
               <span>Key Features</span>
             </h2>
             <ul className="mt-4 space-y-3">
               {caseStudy.keyFeatures.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted"
                 >
                   <CheckCircle2
                     size={16}
-                    className="mt-0.5 shrink-0 text-accent"
+                    className="mt-0.5 shrink-0 text-royal"
                   />
                   <span>{feature}</span>
                 </li>
@@ -257,19 +261,19 @@ export function CaseStudyPage({
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-text">
-              <Code2 size={19} className="text-accent" />
+          <div className="rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-8">
+            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
+              <Code2 size={19} className="text-coral" />
               <span>Technical Implementation</span>
             </h2>
             <ul className="mt-4 space-y-3">
               {caseStudy.technicalImplementation.map((detail) => (
                 <li
                   key={detail}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted"
                 >
                   <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral"
                     aria-hidden="true"
                   />
                   <span>{detail}</span>
@@ -281,20 +285,20 @@ export function CaseStudyPage({
 
         {/* My Specific Contributions & Full Technology Stack */}
         <section className="mt-8 grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-text">
-              <Wrench size={19} className="text-accent" />
+          <div className="rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-8">
+            <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
+              <Wrench size={19} className="text-royal" />
               <span>My Specific Contributions</span>
             </h2>
             <ul className="mt-4 space-y-3">
               {caseStudy.specificContributions.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted"
                 >
                   <CheckCircle2
                     size={16}
-                    className="mt-0.5 shrink-0 text-accent"
+                    className="mt-0.5 shrink-0 text-royal"
                   />
                   <span>{item}</span>
                 </li>
@@ -302,18 +306,18 @@ export function CaseStudyPage({
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="font-display text-xl font-bold text-text">
+          <div className="rounded-[2rem] border-2 border-ink bg-lavender/45 p-6 sticker-shadow sm:p-8">
+            <h2 className="font-display text-xl font-bold text-ink">
               Technology Stack
             </h2>
-            <p className="mt-2 text-xs text-text-secondary">
+            <p className="mt-2 text-xs text-ink-muted">
               Core languages, frameworks, databases, and integrations used.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {project.tech.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-xl border border-border bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-text"
+                  className="rounded-full border border-ink/15 bg-paper px-3 py-1.5 text-xs font-bold text-ink"
                 >
                   {tech}
                 </span>
@@ -323,27 +327,27 @@ export function CaseStudyPage({
         </section>
 
         {/* Challenges & Solutions */}
-        <section className="mt-8 rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-text">
-            <ShieldAlert size={19} className="text-accent" />
+        <section className="mt-8 rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-8">
+          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
+            <ShieldAlert size={19} className="text-coral" />
             <span>Challenges &amp; Solutions</span>
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {caseStudy.challengesAndSolutions.map((pair, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-border bg-surface-subtle p-5"
+                className="rounded-2xl border border-ink/15 bg-cream p-5"
               >
-                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-coral">
                   Challenge
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-text">
+                <p className="mt-1.5 text-sm leading-relaxed font-medium text-ink">
                   {pair.challenge}
                 </p>
-                <div className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                <div className="mt-4 text-[11px] font-extrabold uppercase tracking-wider text-royal">
                   Solution
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
                   {pair.solution}
                 </p>
               </div>
@@ -352,19 +356,19 @@ export function CaseStudyPage({
         </section>
 
         {/* Learnings */}
-        <section className="mt-8 rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-text">
-            <Lightbulb size={19} className="text-accent" />
+        <section className="mt-8 rounded-[2rem] border-2 border-ink bg-paper p-6 sticker-shadow sm:p-8">
+          <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
+            <Lightbulb size={19} className="text-royal" />
             <span>Key Learnings</span>
           </h2>
           <ul className="mt-4 space-y-2.5">
             {caseStudy.learnings.map((learning) => (
               <li
                 key={learning}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary sm:text-base"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted sm:text-base"
               >
                 <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-royal"
                   aria-hidden="true"
                 />
                 <span>{learning}</span>
@@ -382,17 +386,17 @@ export function CaseStudyPage({
             <button
               type="button"
               onClick={() => onSelectProject(prevProject)}
-              className="flex flex-col items-start rounded-2xl border border-border bg-surface p-5 text-left shadow-card transition-all hover:-translate-y-0.5 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex flex-col items-start rounded-2xl border-2 border-ink bg-paper p-5 text-left sticker-shadow transition-all hover:-translate-y-0.5 hover:bg-lavender/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-text-secondary">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted">
                 <ArrowLeft size={14} />
                 Previous Case Study
               </span>
-              <span className="mt-2 font-display text-lg font-bold text-text">
-                {prevProject.number} — {prevProject.title}
+              <span className="mt-2 font-display text-lg font-bold text-ink">
+                #{prevProject.number} — {prevProject.title}
               </span>
-              <span className="mt-0.5 text-xs text-text-secondary">
-                {prevProject.subtitle}
+              <span className="mt-0.5 text-xs text-ink-muted">
+                {prevProject.categoryLabel}
               </span>
             </button>
           ) : (
@@ -403,17 +407,17 @@ export function CaseStudyPage({
             <button
               type="button"
               onClick={() => onSelectProject(nextProject)}
-              className="flex flex-col items-end rounded-2xl border border-border bg-surface p-5 text-right shadow-card transition-all hover:-translate-y-0.5 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex flex-col items-end rounded-2xl border-2 border-ink bg-paper p-5 text-right sticker-shadow transition-all hover:-translate-y-0.5 hover:bg-yellow/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-royal">
                 Next Case Study
                 <ArrowRight size={14} />
               </span>
-              <span className="mt-2 font-display text-lg font-bold text-text">
-                {nextProject.number} — {nextProject.title}
+              <span className="mt-2 font-display text-lg font-bold text-ink">
+                #{nextProject.number} — {nextProject.title}
               </span>
-              <span className="mt-0.5 text-xs text-text-secondary">
-                {nextProject.subtitle}
+              <span className="mt-0.5 text-xs text-ink-muted">
+                {nextProject.categoryLabel}
               </span>
             </button>
           )}

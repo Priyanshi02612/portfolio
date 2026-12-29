@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 export interface NavItem {
@@ -10,36 +10,31 @@ export interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'work', label: 'Work', href: '#work' },
   { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 interface NavbarProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
   isCaseStudyView?: boolean;
   onNavigateHomeSection?: (sectionId: string) => void;
 }
 
 export function Navbar({
-  isDark,
-  onToggleTheme,
   isCaseStudyView = false,
   onNavigateHomeSection,
 }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>(
-    isCaseStudyView ? 'projects' : 'home',
+    isCaseStudyView ? 'work' : 'about',
   );
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 18);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -48,7 +43,7 @@ export function Navbar({
 
   useEffect(() => {
     if (isCaseStudyView) {
-      setActiveId('projects');
+      setActiveId('work');
       return;
     }
 
@@ -59,19 +54,28 @@ export function Navbar({
       const viewportBottom = scrollY + window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      if (viewportBottom >= docHeight - 40) {
+      if (viewportBottom >= docHeight - 60) {
         setActiveId('contact');
         return;
       }
 
-      const probeY = scrollY + 160;
-      let current = NAV_ITEMS[0].id;
+      if (scrollY < 260) {
+        setActiveId('');
+        return;
+      }
 
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
+      const probeY = 190;
+      const trackedSections = ['about', 'work', 'experience', 'skills', 'contact'];
+      let current = 'about';
+      let lastTop = -Infinity;
+
+      for (const id of trackedSections) {
+        const el = document.getElementById(id);
         if (!el) continue;
-        if (probeY >= el.offsetTop) {
-          current = item.id;
+        const rectTop = el.getBoundingClientRect().top;
+        if (rectTop <= probeY && rectTop > lastTop + 8) {
+          current = id;
+          lastTop = rectTop;
         }
       }
 
@@ -112,6 +116,7 @@ export function Navbar({
     event: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string,
   ) => {
+    setActiveId(sectionId);
     if (isCaseStudyView && onNavigateHomeSection) {
       event.preventDefault();
       setMobileOpen(false);
@@ -122,33 +127,36 @@ export function Navbar({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
-      <nav
-        aria-label="Primary Navigation"
-        className={`glass-nav mx-auto max-w-6xl rounded-2xl border transition-all duration-300 ${
+    <header className="sticky top-0 z-50 w-full transition-colors duration-200">
+      <div
+        className={`editorial-nav-blur border-b transition-all duration-200 ${
           isScrolled
-            ? 'border-border shadow-card'
-            : 'border-border/75 shadow-sm'
+            ? 'border-ink/12 shadow-[0_4px_20px_-10px_rgba(23,23,23,0.1)]'
+            : 'border-transparent'
         }`}
       >
-        <div className="flex h-16 items-center justify-between px-4 sm:px-5">
-          {/* Custom PK. Monogram Logo */}
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        >
+          {/* Left: Name + Small Coral Decorative Dot */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="group inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            aria-label={`${PROFILE.name} — Back to home`}
+            className="group inline-flex items-center gap-2 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+            aria-label={`${PROFILE.name} — Back to top`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-text font-display text-sm font-extrabold tracking-tight text-bg transition-transform duration-200 group-hover:scale-105">
-              PK<span className="text-accent">.</span>
-            </span>
-            <span className="hidden font-display text-sm font-bold tracking-tight text-text sm:inline-block">
+            <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
               {PROFILE.name}
             </span>
+            <span
+              className="inline-block h-2.5 w-2.5 rounded-full bg-coral transition-transform duration-200 group-hover:scale-125"
+              aria-hidden="true"
+            />
           </a>
 
-          {/* Desktop Links */}
-          <div className="hidden items-center gap-1 lg:flex">
+          {/* Right: Desktop Navigation Links */}
+          <div className="hidden items-center gap-7 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -157,62 +165,51 @@ export function Navbar({
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`relative py-1.5 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal ${
                     isActive
-                      ? 'text-text font-semibold'
-                      : 'text-text-secondary hover:text-text'
+                      ? 'text-royal'
+                      : 'text-ink/80 hover:text-royal'
                   }`}
                 >
+                  <span>{item.label}</span>
                   {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl bg-accent-soft"
-                    />
+                    <motion.svg
+                      layoutId="nav-hand-underline"
+                      viewBox="0 0 80 10"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="absolute -bottom-1 left-0 h-2.5 w-full"
+                    >
+                      <path
+                        d="M2 6 C 20 2, 52 9, 78 4"
+                        stroke="#FF6B61"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                      />
+                    </motion.svg>
                   )}
-                  {item.label}
                 </a>
               );
             })}
           </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary transition-colors hover:border-accent/50 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {isDark ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink transition-colors hover:border-royal hover:text-royal md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+          >
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </nav>
 
-            <a
-              href={PROFILE.resumeUrl}
-              download="Priyanshi-Kalsariya-Resume.pdf"
-              className="hidden items-center gap-2 rounded-xl bg-accent-solid px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-solid-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:inline-flex"
-            >
-              <Download size={15} />
-              <span>Download CV</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-menu"
-              aria-label={
-                mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-              }
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-text lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
+        {/* Responsive Mobile Navigation Menu */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -220,10 +217,10 @@ export function Navbar({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22 }}
-              className="overflow-hidden border-t border-border lg:hidden"
+              transition={{ duration: 0.24, ease: 'easeOut' }}
+              className="overflow-hidden border-t border-ink/10 bg-cream md:hidden"
             >
-              <div className="grid gap-1 p-3">
+              <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeId === item.id;
                   return (
@@ -231,33 +228,27 @@ export function Navbar({
                       key={item.id}
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.id)}
-                      className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-base font-semibold transition-colors ${
                         isActive
-                          ? 'bg-accent-soft text-accent font-semibold'
-                          : 'text-text-secondary hover:bg-surface-subtle hover:text-text'
+                          ? 'bg-lavender/55 text-royal'
+                          : 'text-ink hover:bg-paper'
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                        <span
+                          className="h-2 w-2 rounded-full bg-coral"
+                          aria-hidden="true"
+                        />
                       )}
                     </a>
                   );
                 })}
-                <a
-                  href={PROFILE.resumeUrl}
-                  download="Priyanshi-Kalsariya-Resume.pdf"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-accent-solid px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-solid-hover"
-                >
-                  <Download size={16} />
-                  Download CV
-                </a>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
+      </div>
     </header>
   );
 }

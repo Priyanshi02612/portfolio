@@ -10,46 +10,57 @@ export const PROFILE = {
   brandMark: 'PK.',
   name: 'Priyanshi Kalsariya',
   designation: 'Full-Stack Developer',
-  experienceYears: '2.5+ Years',
+  experienceYears: '2.5+ years',
+  edition: '2027 Edition',
   location: 'Surat, Gujarat, India',
-  shortLocation: 'Surat, India',
-  availability: 'Available for work',
+  shortLocation: 'Surat, Gujarat',
+  availability: 'Available for opportunities',
   email: 'priyanshikalsariya.26@gmail.com',
   phone: '+91 78619 87178',
   github: 'https://github.com/Priyanshi02612',
   linkedin: 'https://www.linkedin.com/in/priyanshi-kalsariya-6247b8260/',
   resumeUrl: '/Priyanshi-Kalsariya-Resume.pdf',
   profileImageUrl: '',
-  heroGreeting: "Hello, I'm Priyanshi Kalsariya.",
-  heroHeadline: 'Building Digital Experiences That Make a Difference.',
   heroDescription:
-    'A passionate Full-Stack Developer with 2.5+ years of professional experience building scalable, responsive and user-friendly web applications. I specialize in modern frontend development, backend architecture, REST APIs and database management, turning complex requirements into reliable digital solutions.',
+    'I build scalable digital experiences with clean code, thoughtful design and powerful backend solutions.',
 };
-
-export const MARQUEE_TECH = [
-  { name: 'React.js', color: '#61DAFB', short: 'Re' },
-  { name: 'Next.js', color: '#7559D9', short: 'Nx' },
-  { name: 'Node.js', color: '#339933', short: 'Nd' },
-  { name: 'TypeScript', color: '#3178C6', short: 'TS' },
-  { name: 'JavaScript', color: '#EAB308', short: 'JS' },
-  { name: 'NestJS', color: '#E0234E', short: 'Ns' },
-  { name: 'MongoDB', color: '#47A248', short: 'MG' },
-  { name: 'MySQL', color: '#4479A1', short: 'SQ' },
-  { name: 'Prisma', color: '#5A67D8', short: 'Pr' },
-  { name: 'Git', color: '#F05032', short: 'Gt' },
-  { name: 'Stripe', color: '#635BFF', short: 'St' },
-] as const;
 
 export const ABOUT_CONTENT = {
-  intro:
-    "I'm a Full-Stack Developer based in Surat, India, with 2.5+ years of professional experience developing modern web applications. My expertise includes building responsive user interfaces, developing secure backend services, designing REST APIs and managing databases.",
-  philosophy:
-    "I enjoy solving real-world problems through technology and transforming ideas into reliable, scalable and meaningful digital products. I'm passionate about clean code, intuitive user experiences and continuously improving my technical skills.",
-  specialization:
-    'End-to-end product engineering across React.js, Next.js, TypeScript, Node.js, NestJS, Express.js, MongoDB, MySQL, Prisma, and Stripe payment infrastructure.',
-  mindset:
-    'Structured debugging, maintainable component and API architecture, and iterative performance optimization backed by automated testing and clean version control.',
+  statement:
+    "I'm a passionate Full-Stack Developer with 2.5+ years of experience building responsive, scalable and user-friendly web applications. I enjoy transforming complex problems into simple digital solutions using modern frontend and backend technologies.",
+  mantraLines: ['Code.', 'Create.', 'Innovate.'],
 };
+
+export const CAPABILITIES: CapabilityItem[] = [
+  {
+    id: 'frontend-dev',
+    title: 'Frontend Development',
+    description:
+      'Build responsive, interactive and user-friendly interfaces using React.js, Next.js and TypeScript.',
+    pastelColor: '#DCD6F5',
+  },
+  {
+    id: 'backend-dev',
+    title: 'Backend Development',
+    description:
+      'Develop scalable server-side applications using Node.js, Express.js and NestJS.',
+    pastelColor: '#C5E65B',
+  },
+  {
+    id: 'database-mgmt',
+    title: 'Database Management',
+    description:
+      'Design and manage efficient database solutions using MongoDB, MySQL and Prisma.',
+    pastelColor: '#F8DC65',
+  },
+  {
+    id: 'api-integrations',
+    title: 'API & Integrations',
+    description:
+      'Develop REST APIs, authentication systems, payment integrations and automated workflows.',
+    pastelColor: '#FFD6D2',
+  },
+];
 
 export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
@@ -59,8 +70,9 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     period: 'Jul 2024 – Jun 2026',
     employmentType: 'Full-Time · Production Software',
     location: 'Surat, Gujarat, India',
+    dotColor: '#1746D1',
     summary:
-      'Engineered and maintained live, production-level web applications across React.js, TypeScript, Node.js, NestJS, and MySQL in an Agile engineering team.',
+      'Built and maintained live, production-level web applications across React.js, TypeScript, Node.js, NestJS, and MySQL in an Agile engineering team.',
     technologies: [
       'React.js',
       'React Redux',
@@ -79,8 +91,10 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     ],
     responsibilities: [
       'Built and maintained live, production-level full-stack web applications.',
-      'Collaborated with product managers, designers, and backend engineers from requirement analysis through sprint delivery and production deployment.',
-      'Participated in code reviews, debugging, automated testing, and version control workflows with Git, Jira, and ClickUp.',
+      'Developed reusable React + TypeScript frontend modules with React Redux.',
+      'Implemented RESTful APIs, optimized MySQL queries, and managed Prisma schema migrations.',
+      'Integrated Stripe Payment Intents, commission calculation, webhook handling, and automated weekly capture & retry Cron Jobs on MadChef.',
+      'Collaborated across sprints using Git, Jira, ClickUp, and Jest testing.',
     ],
     contributions: [
       'Developed reusable React + TypeScript frontend modules and managed state cleanly with React Redux.',
@@ -110,8 +124,9 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     period: 'Jan 2024 – Jun 2024',
     employmentType: '6-Month Internship',
     location: 'Surat, Gujarat, India',
+    dotColor: '#FF6B61',
     summary:
-      'Transitioned into production software workflows alongside senior developers, building frontend modules, backend APIs, and a live Chrome extension.',
+      'Transitioned into production software workflows alongside senior developers, building frontend modules, backend APIs, and the Purchr Chrome extension.',
     technologies: [
       'React.js',
       'Node.js',
@@ -121,8 +136,9 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
       'Git',
     ],
     responsibilities: [
-      'Worked closely with senior developers on production-level Git workflows, code standards, and API integration.',
-      'Participated in debugging, testing, and feature implementation across frontend and backend services.',
+      'Worked alongside senior developers on production Git workflows, API integration, and debugging.',
+      'Built modular React UI components and connected REST APIs backed by MongoDB.',
+      'Contributed to the Purchr Chrome extension with target price configuration and price-drop alerts.',
     ],
     contributions: [
       'Developed modular React UI components and connected REST APIs backed by MongoDB.',
@@ -150,12 +166,13 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     period: 'Jul 2023 – Aug 2023',
     employmentType: 'Frontend Internship',
     location: 'Surat, Gujarat, India',
+    dotColor: '#C5E65B',
     summary:
       'Focused frontend internship strengthening React component architecture, responsive grid layouts, and UI engineering fundamentals.',
     technologies: ['React.js', 'Bootstrap', 'JavaScript', 'HTML5', 'CSS3'],
     responsibilities: [
       'Built responsive, user-friendly UI components using React.js and Bootstrap.',
-      'Practiced clean component decomposition and responsive layout testing across screen sizes.',
+      'Designed and built CashFlowCanvas, a responsive static expense management web application.',
     ],
     contributions: [
       'Designed and built CashFlowCanvas, a responsive static expense management web application.',
@@ -181,12 +198,21 @@ export const PROJECTS: ProjectItem[] = [
     number: '01',
     title: 'MadChef',
     subtitle: 'Food Cost Management Platform',
+    categoryLabel: 'Food Cost Management',
     category: 'Professional',
     projectType: 'Professional Production',
     featured: true,
     role: 'Full-Stack Developer · FlexTeam',
     description:
-      'A live production food cost management platform featuring React Redux + TypeScript modules, MySQL & Prisma migrations, Stripe Payment Intents, commission logic, webhook handling, automated weekly payment capture, failed payment retry cron jobs, and Jest tests.',
+      'A food cost management platform designed to help restaurants optimize purchasing and reduce food expenses.',
+    highlights: [
+      'Full-stack development',
+      'Stripe payment integration',
+      'Automated cron jobs',
+      'Commission calculation',
+      'React Redux',
+      'MySQL and TypeScript',
+    ],
     tech: [
       'React Redux',
       'TypeScript',
@@ -199,9 +225,10 @@ export const PROJECTS: ProjectItem[] = [
       'Jest',
     ],
     visualKind: 'madchef',
+    pastelTheme: 'lavender',
     caseStudy: {
       overview:
-        'MadChef is a live production food cost management platform built for restaurant operators to track ingredient costs, manage menus, streamline billing, and process automated platform payments reliably.',
+        'MadChef is a live production food cost management platform built for restaurant operators to optimize purchasing, track ingredient costs, manage menus, streamline billing, and process automated platform payments reliably.',
       problemStatement:
         'Restaurant operators needed unified visibility into menu costing and dependable automated payment settlement, including platform commission handling, scheduled weekly captures, and resilient recovery from failed transactions without manual intervention.',
       proposedSolution:
@@ -247,64 +274,17 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'purchr',
-    number: '02',
-    title: 'Purchr',
-    subtitle: 'E-commerce Price Tracking Chrome Extension',
-    category: 'Professional',
-    projectType: 'Professional Production',
-    featured: true,
-    role: 'Full-Stack Intern · FlexTeam',
-    description:
-      'A live Chrome browser extension that monitors product prices across e-commerce platforms, lets shoppers set target price thresholds, and delivers real-time price-drop notifications.',
-    tech: ['React.js', 'Chrome Extension', 'Node.js', 'REST APIs', 'MongoDB'],
-    visualKind: 'purchr',
-    caseStudy: {
-      overview:
-        'Purchr brings automated price monitoring directly into the browser, helping shoppers track products across e-commerce stores and receive timely alerts when prices match their target budget.',
-      problemStatement:
-        'Shoppers tracking products across multiple e-commerce websites have to revisit listings repeatedly and often miss short-lived discounts.',
-      proposedSolution:
-        'Developed and maintained reusable React components inside a Chrome extension connected to price-tracking REST APIs and target-price alert workflows.',
-      keyFeatures: [
-        'One-click product price tracking across e-commerce websites',
-        'Custom target price configuration per tracked product',
-        'Real-time price-drop notifications when target prices are reached',
-        'Fast, lightweight Chrome extension popup built with React',
-      ],
-      technicalImplementation: [
-        'Reusable React UI components optimized for fast rendering inside the Chrome extension popup.',
-        'REST API integration to persist tracked products, target thresholds, and notification preferences.',
-      ],
-      specificContributions: [
-        'Developed and maintained extension UI modules with reusable React components.',
-        'Implemented target price configuration and real-time price-drop notification flows.',
-        'Improved overall extension performance and shopping user experience.',
-      ],
-      challengesAndSolutions: [
-        {
-          challenge:
-            'Delivering snappy UI interactions within Chrome extension popup lifecycle constraints.',
-          solution:
-            'Streamlined React component state and minimized redundant API calls on popup open.',
-        },
-      ],
-      learnings: [
-        'Building for browser extension constraints sharpens focus on bundle efficiency and concise UX.',
-      ],
-    },
-  },
-  {
     id: 'udyogbill',
-    number: '03',
+    number: '02',
     title: 'UdyogBill',
     subtitle: 'Smart Invoicing Application',
+    categoryLabel: 'Invoicing Application',
     category: 'Full-Stack',
     projectType: 'Full-Stack Project',
     featured: true,
     role: 'Full-Stack Developer',
     description:
-      'A full-stack textile industry invoicing and inventory management application built with a Next.js frontend, NestJS backend, MongoDB, Firebase authentication, Gemini AI assistance, Cloudinary uploads, and SMTP notifications.',
+      'A modern invoicing application built using Next.js, NestJS and MongoDB.',
     tech: [
       'Next.js',
       'NestJS',
@@ -317,6 +297,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     demoUrl: 'https://udyog-bill.netlify.app',
     visualKind: 'udyogbill',
+    pastelTheme: 'yellow',
     caseStudy: {
       overview:
         'UdyogBill is a smart invoicing and inventory platform tailored for textile manufacturers and wholesalers to manage invoices, stock levels, authentication, and automated customer emails.',
@@ -356,15 +337,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'dinebuddy',
-    number: '04',
+    number: '03',
     title: 'DineBuddy',
     subtitle: 'Restaurant Marketplace',
+    categoryLabel: 'Restaurant Marketplace',
     category: 'Full-Stack',
     projectType: 'Full-Stack Project',
     featured: true,
     role: 'Full-Stack Developer',
     description:
-      'A full-stack restaurant marketplace powered by Next.js, Prisma, and MongoDB featuring restaurant search & filtering, role-based access control, owner dashboards, menu and order management, and revenue analytics.',
+      'A restaurant marketplace with menu management, restaurant discovery, role-based dashboards and order management.',
     tech: [
       'Next.js',
       'Prisma',
@@ -373,6 +355,7 @@ export const PROJECTS: ProjectItem[] = [
       'Role-Based Access',
     ],
     visualKind: 'dinebuddy',
+    pastelTheme: 'lime',
     caseStudy: {
       overview:
         'DineBuddy connects diners with local restaurants while giving restaurant owners a dedicated management console for menus, orders, and revenue analytics.',
@@ -410,10 +393,61 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: 'purchr',
+    number: '04',
+    title: 'Purchr',
+    subtitle: 'Price Tracking Chrome Extension',
+    categoryLabel: 'Chrome Extension',
+    category: 'Professional',
+    projectType: 'Professional Production',
+    featured: true,
+    role: 'Full-Stack Intern · FlexTeam',
+    description:
+      'A price-drop alert extension that helps users track product prices and receive notifications when prices reach their desired amount.',
+    tech: ['React.js', 'Chrome Extension', 'Node.js', 'REST APIs', 'MongoDB'],
+    visualKind: 'purchr',
+    pastelTheme: 'coral',
+    caseStudy: {
+      overview:
+        'Purchr brings automated price monitoring directly into the browser, helping shoppers track products across e-commerce stores and receive timely alerts when prices match their target budget.',
+      problemStatement:
+        'Shoppers tracking products across multiple e-commerce websites have to revisit listings repeatedly and often miss short-lived discounts.',
+      proposedSolution:
+        'Developed and maintained reusable React components inside a Chrome extension connected to price-tracking REST APIs and target-price alert workflows.',
+      keyFeatures: [
+        'One-click product price tracking across e-commerce websites',
+        'Custom target price configuration per tracked product',
+        'Real-time price-drop notifications when target prices are reached',
+        'Fast, lightweight Chrome extension popup built with React',
+      ],
+      technicalImplementation: [
+        'Reusable React UI components optimized for fast rendering inside the Chrome extension popup.',
+        'REST API integration to persist tracked products, target thresholds, and notification preferences.',
+      ],
+      specificContributions: [
+        'Developed and maintained extension UI modules with reusable React components.',
+        'Implemented target price configuration and real-time price-drop notification flows.',
+        'Improved overall extension performance and shopping user experience.',
+      ],
+      challengesAndSolutions: [
+        {
+          challenge:
+            'Delivering snappy UI interactions within Chrome extension popup lifecycle constraints.',
+          solution:
+            'Streamlined React component state and minimized redundant API calls on popup open.',
+        },
+      ],
+      learnings: [
+        'Building for browser extension constraints sharpens focus on bundle efficiency and concise UX.',
+      ],
+    },
+  },
+  {
     id: 'pragatidesk',
     number: '05',
     title: 'PragatiDesk',
     subtitle: 'Employee Productivity & Task Management Platform',
+    categoryLabel: 'Productivity Platform',
     category: 'Full-Stack',
     projectType: 'Full-Stack Project',
     featured: false,
@@ -432,6 +466,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     demoUrl: 'https://pragati-desk.netlify.app',
     visualKind: 'pragatidesk',
+    pastelTheme: 'sky',
     caseStudy: {
       overview:
         'PragatiDesk streamlines internal task assignment, ticket tracking, and team performance visibility across Admins, Team Leaders, and Employees.',
@@ -471,6 +506,7 @@ export const PROJECTS: ProjectItem[] = [
     number: '06',
     title: 'ZeeCare',
     subtitle: 'Doctor Appointment Management System',
+    categoryLabel: 'Healthcare Booking',
     category: 'Full-Stack',
     projectType: 'Full-Stack Project',
     featured: false,
@@ -488,6 +524,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     demoUrl: 'https://zeecare-medico.netlify.app',
     visualKind: 'zeecare',
+    pastelTheme: 'mint',
     caseStudy: {
       overview:
         'ZeeCare provides patients, doctors, and hospital administrators with an integrated system for registration, doctor scheduling, online payments, and appointment management.',
@@ -527,6 +564,7 @@ export const PROJECTS: ProjectItem[] = [
     number: '07',
     title: 'SwiftCart',
     subtitle: 'E-commerce Website',
+    categoryLabel: 'E-Commerce',
     category: 'Full-Stack',
     projectType: 'Full-Stack Project',
     featured: false,
@@ -544,6 +582,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     demoUrl: 'https://swiftcart-shop.netlify.app',
     visualKind: 'swiftcart',
+    pastelTheme: 'peach',
     caseStudy: {
       overview:
         'SwiftCart is a complete full-stack e-commerce storefront covering product discovery, wishlist and cart management, secure user accounts, and Stripe Checkout.',
@@ -582,7 +621,8 @@ export const PROJECTS: ProjectItem[] = [
     number: '08',
     title: 'CashFlowCanvas',
     subtitle: 'Responsive Static Website',
-    category: 'Frontend & Extension',
+    categoryLabel: 'Expense UI',
+    category: 'Extension & UI',
     projectType: 'Internship Project',
     featured: false,
     role: 'ReactJS Intern · ProjectTree',
@@ -590,6 +630,7 @@ export const PROJECTS: ProjectItem[] = [
       'A responsive static expense management web application built during my ReactJS internship using React.js and Bootstrap, focused on clean component architecture and multi-device responsiveness.',
     tech: ['React.js', 'Bootstrap', 'JavaScript', 'HTML5', 'CSS3'],
     visualKind: 'cashflowcanvas',
+    pastelTheme: 'butter',
     caseStudy: {
       overview:
         'CashFlowCanvas is a responsive static expense management web application developed during my ReactJS internship at ProjectTree.',
@@ -626,101 +667,46 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'frontend',
-    title: 'Frontend Development',
-    description:
-      'Building responsive, accessible, and state-driven interfaces with modern JavaScript frameworks.',
+    title: 'Frontend',
+    accentColor: '#DCD6F5',
     items: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'TypeScript',
       'React.js',
       'Next.js',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'TypeScript',
       'Redux',
-      'Tailwind CSS',
       'Bootstrap',
       'Chakra UI',
     ],
   },
   {
     id: 'backend',
-    title: 'Backend Development',
-    description:
-      'Architecting scalable server-side logic, REST APIs, and authentication layers.',
-    items: [
-      'Node.js',
-      'Express.js',
-      'NestJS',
-      'REST APIs',
-      'JWT Authentication',
-      'WebSockets',
-    ],
+    title: 'Backend',
+    accentColor: '#C5E65B',
+    items: ['Node.js', 'Express.js', 'NestJS', 'REST APIs', 'JWT'],
   },
   {
     id: 'database',
-    title: 'Database and ORM',
-    description:
-      'Designing relational and document schemas with reliable data access patterns.',
-    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Prisma', 'Supabase'],
+    title: 'Database',
+    accentColor: '#F8DC65',
+    items: ['MongoDB', 'MySQL', 'Prisma', 'Supabase'],
   },
   {
-    id: 'integrations',
-    title: 'Integrations and Testing',
-    description:
-      'Connecting payment gateways, auth providers, scheduled automation, and test suites.',
-    items: ['Stripe', 'Firebase', 'Cron Jobs', 'Jest', 'Cloudinary', 'Pusher'],
-  },
-  {
-    id: 'devops',
-    title: 'Development and Deployment',
-    description:
-      'Shipping code cleanly with version control, cloud hosting, and Agile tracking.',
-    items: ['Git', 'GitHub', 'Vercel', 'Render', 'Netlify', 'Jira', 'ClickUp'],
-  },
-];
-
-export const CAPABILITIES: CapabilityItem[] = [
-  {
-    id: 'frontend-dev',
-    title: 'Frontend Development',
-    description:
-      'Responsive, accessible and user-friendly web interfaces using modern JavaScript frameworks.',
-    highlights: ['React.js & Next.js', 'TypeScript & Redux', 'Responsive UI'],
-  },
-  {
-    id: 'backend-dev',
-    title: 'Backend Development',
-    description:
-      'Scalable backend services, business logic and server-side application development.',
-    highlights: ['Node.js & NestJS', 'Express.js', 'Cron Automation'],
-  },
-  {
-    id: 'api-dev',
-    title: 'API Development',
-    description:
-      'RESTful APIs, authentication, authorization and third-party integrations.',
-    highlights: ['RESTful Endpoints', 'JWT & Firebase Auth', 'Role-Based Access'],
-  },
-  {
-    id: 'database-mgmt',
-    title: 'Database Management',
-    description:
-      'Database schema design, data management and efficient database operations.',
-    highlights: ['MySQL & MongoDB', 'Prisma Migrations', 'Query Optimization'],
-  },
-  {
-    id: 'payment-integration',
-    title: 'Payment Integration',
-    description:
-      'Stripe integration, payment workflows, webhooks and automated payment processing.',
-    highlights: ['Payment Intents', 'Webhook Handling', 'Capture & Retry Jobs'],
-  },
-  {
-    id: 'fullstack-solutions',
-    title: 'Full-Stack Solutions',
-    description:
-      'End-to-end web application development, debugging, testing and deployment.',
-    highlights: ['Jest Testing', 'Production Debugging', 'Cloud Deployment'],
+    id: 'tools',
+    title: 'Tools and Integrations',
+    accentColor: '#FFD6D2',
+    items: [
+      'Git',
+      'GitHub',
+      'Firebase',
+      'Stripe',
+      'Jest',
+      'Vercel',
+      'Render',
+      'Netlify',
+    ],
   },
 ];
 

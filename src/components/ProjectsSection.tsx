@@ -1,29 +1,26 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, ExternalLink, Github } from 'lucide-react';
-import { PROFILE, PROJECTS } from '../data/portfolio';
-import type {
-  ProjectCategory,
-  ProjectItem,
-  ProjectOriginType,
-} from '../types/portfolio';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Github,
+} from 'lucide-react';
+import { PROJECTS } from '../data/portfolio';
+import type { ProjectItem, ProjectPastelTheme } from '../types/portfolio';
+import { HandUnderline, SparkleStar } from './EditorialDoodles';
 import { ProjectPreviewFrame } from './ProjectPreviewFrame';
-import { SectionHeader } from './SectionHeader';
 
-const CATEGORIES: ProjectCategory[] = [
-  'All',
-  'Professional',
-  'Full-Stack',
-  'Frontend & Extension',
-];
-
-const TYPE_BADGE_STYLES: Record<ProjectOriginType, string> = {
-  'Professional Production':
-    'border-accent/35 bg-accent-soft text-accent',
-  'Full-Stack Project':
-    'border-border bg-surface-subtle text-text',
-  'Internship Project':
-    'border-border bg-surface-subtle text-text-secondary',
+const PASTEL_THEME_CLASSES: Record<ProjectPastelTheme, string> = {
+  lavender: 'bg-[#DCD6F5]',
+  yellow: 'bg-[#F8DC65]',
+  lime: 'bg-[#C5E65B]',
+  coral: 'bg-[#FFD6D2]',
+  sky: 'bg-[#D9ECFF]',
+  mint: 'bg-[#D4F5E0]',
+  peach: 'bg-[#FFE5CE]',
+  butter: 'bg-[#FFF1B8]',
 };
 
 interface ProjectsSectionProps {
@@ -31,253 +28,181 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ onOpenCaseStudy }: ProjectsSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [hasFiltered, setHasFiltered] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter((project) => project.category === activeCategory);
-  }, [activeCategory]);
-
-  const featuredProjects = filteredProjects.filter((p) => p.featured);
-  const gridProjects = filteredProjects.filter((p) => !p.featured);
-
-  const renderActions = (project: ProjectItem) => (
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-      <button
-        type="button"
-        onClick={() => onOpenCaseStudy(project)}
-        className="inline-flex items-center gap-2 rounded-xl bg-text px-4 py-2.5 text-xs font-semibold text-bg transition-colors hover:bg-accent-solid hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <span>View Case Study</span>
-        <ArrowRight size={14} />
-      </button>
-
-      <div className="flex items-center gap-2">
-        {project.demoUrl && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-3.5 py-2 text-xs font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span>Live Demo</span>
-            <ExternalLink size={13} />
-          </a>
-        )}
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title} GitHub repository`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-3 py-2 text-xs font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <Github size={14} />
-            <span>GitHub</span>
-          </a>
-        )}
-      </div>
-    </div>
-  );
+  const visibleProjects = showAll
+    ? PROJECTS
+    : PROJECTS.filter((project) => project.featured);
 
   return (
-    <section id="projects" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="03 / SELECTED WORK"
-          title="From Ideas to Real-World Solutions."
-          description="Production platforms, browser extensions, and full-stack applications highlighting React, TypeScript, Next.js, NestJS, Prisma, MongoDB, MySQL, and Stripe."
-          action={
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <Github size={16} />
-              <span>GitHub Profile</span>
-              <ArrowUpRight size={15} />
-            </a>
-          }
-        />
+    <section
+      id="work"
+      className="border-t border-ink/10 py-16 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Heading + Supporting Text */}
+        <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="font-hand text-2xl font-bold text-coral">
+              curated builds
+            </span>
+            <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight text-royal sm:text-5xl lg:text-[3.4rem]">
+              <span className="relative inline-block">
+                Selected Work
+                <HandUnderline
+                  className="mt-1.5 h-3.5 w-full"
+                  color="#FF6B61"
+                  variant="double"
+                />
+              </span>
+            </h2>
+          </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="mb-8 flex flex-wrap gap-2"
-        >
-          {CATEGORIES.map((category) => {
-            const isSelected = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => {
-                  setHasFiltered(true);
-                  setActiveCategory(category);
-                }}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  isSelected
-                    ? 'bg-accent-solid text-white shadow-xs'
-                    : 'border border-border bg-surface text-text-secondary hover:border-accent/40 hover:text-text'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+          <p className="max-w-md text-base leading-relaxed font-medium text-ink-muted sm:text-lg">
+            A few things I&apos;ve built with curiosity, creativity and lots of
+            coffee.
+          </p>
         </div>
 
-        {/* Alternating Editorial Featured Projects (01 - 04) */}
-        {featuredProjects.length > 0 && (
-          <div className="space-y-6">
-            {featuredProjects.map((project, index) => {
-              const isReversed = index % 2 === 1;
-              return (
-                <motion.article
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={hasFiltered ? { opacity: 1, y: 0 } : undefined}
-                  whileInView={hasFiltered ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.4 }}
-                  className="group grid items-center gap-6 rounded-3xl border border-border bg-surface p-5 shadow-card transition-all duration-200 hover:border-accent/45 sm:p-7 lg:grid-cols-12 lg:gap-8"
-                >
-                  <div
-                    className={`lg:col-span-6 ${
-                      isReversed ? 'lg:order-2' : 'lg:order-1'
-                    }`}
-                  >
-                    <ProjectPreviewFrame project={project} size="large" />
-                  </div>
+        {/* Project Cards Grid with Distinct Pastel Backgrounds */}
+        <div className="grid gap-7 md:grid-cols-2">
+          {visibleProjects.map((project, index) => {
+            const bgClass = PASTEL_THEME_CLASSES[project.pastelTheme];
+            const tiltClass =
+              index % 2 === 0 ? 'hover:-rotate-[0.4deg]' : 'hover:rotate-[0.4deg]';
 
-                  <div
-                    className={`flex flex-col justify-between lg:col-span-6 ${
-                      isReversed ? 'lg:order-1' : 'lg:order-2'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-accent">
-                            {project.number}
-                          </span>
-                          <span className="text-border">/</span>
-                          <span className="text-xs font-semibold text-text-secondary">
-                            {project.subtitle}
-                          </span>
-                        </div>
-
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                            TYPE_BADGE_STYLES[project.projectType]
-                          }`}
-                        >
-                          {project.projectType}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-text transition-colors group-hover:text-accent sm:text-3xl">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-                        {project.description}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-lg border border-border bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-text-secondary"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {renderActions(project)}
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Bento Grid Cards (05 - 08) */}
-        {gridProjects.length > 0 && (
-          <div
-            className={`grid gap-6 md:grid-cols-2 ${
-              featuredProjects.length > 0 ? 'mt-8' : ''
-            }`}
-          >
-            {gridProjects.map((project) => (
+            return (
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={hasFiltered ? { opacity: 1, y: 0 } : undefined}
-                whileInView={hasFiltered ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.35 }}
-                className="group flex flex-col justify-between rounded-3xl border border-border bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-accent/45 sm:p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
+                className={`group relative flex flex-col justify-between rounded-[2rem] border-2 border-ink p-5 sticker-shadow transition-all duration-200 hover:-translate-y-1.5 sm:p-7 ${bgClass} ${tiltClass}`}
               >
                 <div>
-                  <ProjectPreviewFrame project={project} className="mb-5" />
+                  {/* Top Meta Row */}
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper px-3 py-1 text-xs font-bold text-ink">
+                      <span>{project.categoryLabel}</span>
+                    </span>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-accent">
-                        {project.number}
-                      </span>
-                      <span className="text-border">/</span>
-                      <span className="text-xs font-medium text-text-secondary">
-                        {project.subtitle}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                        TYPE_BADGE_STYLES[project.projectType]
-                      }`}
-                    >
-                      {project.projectType}
+                    <span className="font-hand text-xl font-bold text-ink/80">
+                      #{project.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-text transition-colors group-hover:text-accent sm:text-2xl">
+                  {/* Screenshot / Browser Preview */}
+                  <ProjectPreviewFrame
+                    project={project}
+                    size="compact"
+                    className="mb-5"
+                  />
+
+                  {/* Project Title & Description */}
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
+                  <p className="mt-2.5 text-sm leading-relaxed font-medium text-ink/85 sm:text-[15px]">
                     {project.description}
                   </p>
-                </div>
 
-                <div>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
+                  {/* Optional Key Highlights (e.g. MadChef) */}
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className="mt-3.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {project.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-center gap-2 text-xs font-semibold text-ink/90"
+                        >
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-royal"
+                            aria-hidden="true"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Technology Tags */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-border bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-text-secondary"
+                        className="rounded-full border border-ink/15 bg-paper/90 px-2.5 py-1 text-xs font-semibold text-ink"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
+                </div>
 
-                  {renderActions(project)}
+                {/* Card Actions */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCaseStudy(project)}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-ink px-4 py-2 text-xs font-bold text-paper transition-colors hover:bg-royal hover:border-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                  >
+                    <span>View Case Study</span>
+                    <ArrowRight size={14} />
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} GitHub repository`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                      >
+                        <Github size={13} />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.article>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
+
+        {/* See All Projects Button */}
+        <div className="mt-12 flex flex-col items-center justify-center gap-3 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="group inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper px-7 py-3.5 text-sm font-bold text-ink sticker-shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-royal hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal sm:text-base"
+          >
+            <SparkleStar className="h-5 w-5" color="#F8DC65" />
+            <span>
+              {showAll
+                ? 'Show Featured Projects'
+                : `See All Projects (${PROJECTS.length})`}
+            </span>
+            {showAll ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+          </button>
+          {!showAll && (
+            <p className="font-hand text-lg font-semibold text-ink-muted">
+              Includes PragatiDesk, ZeeCare, SwiftCart &amp; CashFlowCanvas
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
