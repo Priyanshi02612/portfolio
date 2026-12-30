@@ -1,269 +1,244 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
 import {
-  ArrowRight,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react';
+import { FileText, Github, Linkedin, Mail } from 'lucide-react';
 import {
-  CurvedArrow,
-  DoodleAsterisk,
-  HandDrawnOval,
-  SparkleStar,
-  SquiggleLoop,
-} from './EditorialDoodles';
+  CHARACTER_ASSETS,
+  HERO_ORBIT_TECH,
+  HERO_ROLES,
+  PROFILE,
+} from '../data/portfolio';
+import { TechIcon } from './TechIcons';
+
+const ORBIT_POSITIONS = [
+  { top: '2%', left: '12%', delay: 0 },
+  { top: '4%', right: '10%', delay: 0.4 },
+  { top: '34%', left: '-4%', delay: 0.8 },
+  { top: '36%', right: '-4%', delay: 1.2 },
+  { bottom: '22%', left: '-2%', delay: 1.6 },
+  { bottom: '20%', right: '-2%', delay: 2.0 },
+  { bottom: '0%', left: '16%', delay: 2.4 },
+  { bottom: '2%', right: '14%', delay: 2.8 },
+];
 
 export function Hero() {
-  const [imageAvailable, setImageAvailable] = useState(
-    Boolean(PROFILE.profileImageUrl),
-  );
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charError, setCharError] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+    }, 2600);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const relX = (event.clientX - rect.left) / rect.width - 0.5;
+    const relY = (event.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(relX * 16);
+    mouseY.set(relY * 16);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column — Editorial Typography & CTAs */}
+          {/* Left Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: 'easeOut' }}
-            className="relative lg:col-span-6"
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-6"
           >
-            {/* Floating Doodle Accents */}
-            <motion.div
-              animate={{ rotate: [0, 8, 0], y: [0, -4, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute -top-4 right-8 hidden sm:block"
-              aria-hidden="true"
-            >
-              <SparkleStar className="h-8 w-8" color="#F8DC65" />
-            </motion.div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-semibold text-text-secondary shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>Hello, I&apos;m {PROFILE.name}</span>
+            </div>
 
-            {/* Hand-drawn Oval Badge: 2027 Edition */}
-            <div className="relative inline-flex items-center justify-center px-5 py-2 -rotate-2">
-              <HandDrawnOval
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                color="#1746D1"
-              />
-              <span className="font-hand text-xl font-bold tracking-wide text-royal sm:text-2xl">
-                {PROFILE.edition}
+            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl lg:text-[3.1rem] lg:leading-[1.18] xl:text-[3.35rem]">
+              <span>Hi, I&apos;m a</span>
+              <span className="mt-1 grid items-start overflow-hidden pb-1">
+                {/* Invisible sizers lock exact height across all breakpoints so role changes never cause layout shift */}
+                {HERO_ROLES.map((role) => (
+                  <span
+                    key={`sizer-${role}`}
+                    aria-hidden="true"
+                    className="pointer-events-none invisible col-start-1 row-start-1 select-none"
+                  >
+                    {role}
+                  </span>
+                ))}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={HERO_ROLES[roleIndex]}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.22, ease: 'easeOut' }}
+                    className="col-start-1 row-start-1 inline-block text-gradient-cyan"
+                  >
+                    {HERO_ROLES[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
               </span>
-            </div>
+            </h1>
 
-            {/* Oversized Royal Blue Serif Title: Port / folio. */}
-            <div className="relative mt-4">
-              <h1 className="font-display text-[4.15rem] font-extrabold leading-[0.86] tracking-[-0.035em] text-royal sm:text-[5.5rem] lg:text-[6.4rem] xl:text-[7.2rem]">
-                <span className="block">Port</span>
-                <span className="block">
-                  folio<span className="text-coral">.</span>
-                </span>
-              </h1>
-
-              {/* Coral Sticker: Full-Stack Developer */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, rotate: -6 }}
-                animate={{ opacity: 1, scale: 1, rotate: -3 }}
-                transition={{ duration: 0.4, delay: 0.16 }}
-                className="mt-3 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-coral px-4 py-1.5 text-sm font-bold text-white sticker-shadow sm:absolute sm:top-[14%] sm:right-2 sm:mt-0 sm:px-5 sm:py-2 sm:text-base lg:top-[10%] lg:right-0"
-              >
-                <span>{PROFILE.designation}</span>
-              </motion.div>
-
-              {/* Handwritten annotation + arrow */}
-              <div
-                className="mt-3 hidden items-center gap-2 sm:inline-flex"
-                aria-hidden="true"
-              >
-                <span className="font-hand text-xl font-semibold text-ink-muted -rotate-2">
-                  {PROFILE.experienceYears} crafting web products
-                </span>
-                <CurvedArrow className="h-9 w-12 text-ink/70" />
-              </div>
-            </div>
-
-            {/* Hero Description */}
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/85 sm:mt-7 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
               {PROFILE.heroDescription}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary & Secondary Pill Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-royal px-6 py-3.5 text-sm font-bold text-white sticker-shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-royal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:px-7 sm:text-[15px]"
-              >
-                <span>Let&apos;s Work Together</span>
-                <ArrowRight
-                  size={17}
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </a>
-
               <a
                 href={PROFILE.resumeUrl}
                 download="Priyanshi-Kalsariya-Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-6 py-3.5 text-sm font-bold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:px-7 sm:text-[15px]"
+                className="gradient-cyan-blue inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_-6px_rgba(0,180,216,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(2,132,199,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 sm:text-[15px]"
               >
-                <Download size={16} />
-                <span>Download CV</span>
+                <FileText size={17} />
+                <span>Resume</span>
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-cyan bg-surface px-7 py-3.5 text-sm font-bold text-cyan transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 sm:text-[15px]"
+              >
+                <Mail size={16} />
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            {/* Functional GitHub & LinkedIn Links */}
+            <div className="mt-8 flex items-center gap-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                Connect
+              </span>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary shadow-xs transition-all hover:-translate-y-0.5 hover:border-cyan hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+              >
+                <Github size={18} />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary shadow-xs transition-all hover:-translate-y-0.5 hover:border-cyan hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+              >
+                <Linkedin size={18} />
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column — Irregular Lavender Portrait Frame + Rotated Cream Info Card */}
+          {/* Right Column: Circular Glowing Frame + 3D Character + Floating Tech Logos */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.1, ease: 'easeOut' }}
-            className="relative mx-auto w-full max-w-[440px] lg:col-span-6 lg:max-w-[480px]"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative mx-auto flex w-full max-w-[430px] items-center justify-center py-6 lg:col-span-6 lg:max-w-[470px]"
           >
-            {/* Decorative Floating Doodles Around Portrait */}
-            <motion.div
-              animate={{ y: [0, -6, 0], rotate: [0, 6, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute -top-5 -left-2 z-20 sm:-left-5"
-              aria-hidden="true"
-            >
-              <DoodleAsterisk className="h-9 w-9" color="#1746D1" />
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 5, 0], rotate: [0, -8, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute top-10 -right-2 z-20 sm:-right-5"
-              aria-hidden="true"
-            >
-              <SparkleStar className="h-9 w-9" color="#C5E65B" />
-            </motion.div>
-
+            {/* Outer Orbital Dashed Ring */}
             <div
-              className="pointer-events-none absolute -top-3 right-12 z-20 hidden sm:block"
+              className="animate-spin-slow pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-cyan/30"
               aria-hidden="true"
-            >
-              <SquiggleLoop className="h-7 w-20" color="#FF6B61" />
-            </div>
+            />
 
-            {/* Organic Irregular Lavender Shape + Hand-drawn Blue Outline */}
-            <div className="relative px-4 pt-3 pb-16 sm:px-6 sm:pb-14">
-              {/* Irregular Lavender Backdrop */}
-              <div
-                className="relative mx-auto aspect-[4/4.4] w-full overflow-hidden bg-lavender shadow-[0_18px_40px_-20px_rgba(23,70,209,0.28)]"
-                style={{
-                  borderRadius: '44% 56% 49% 51% / 38% 42% 58% 62%',
-                }}
-              >
-                {imageAvailable ? (
-                  <img
-                    src={PROFILE.profileImageUrl}
-                    alt={`${PROFILE.name} — ${PROFILE.designation}`}
-                    onError={() => setImageAvailable(false)}
-                    className="h-full w-full object-cover"
+            {/* Parallax Character Container */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: springX, y: springY }
+              }
+              className="relative z-10 flex aspect-square w-[290px] items-center justify-center rounded-full border-[3px] border-cyan bg-surface p-2 cyan-frame-glow sm:w-[340px] lg:w-[365px]"
+            >
+              {/* Inner Soft-Blue Circular Backdrop */}
+              <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-[#EDF8FC] to-[#D4EEFA] dark:from-[#18314A] dark:to-[#102133]">
+                {!charError ? (
+                  <motion.img
+                    src={CHARACTER_ASSETS.hero}
+                    alt="Priyanshi Kalsariya — 3D Full-Stack Developer character holding laptop"
+                    onError={() => setCharError(true)}
+                    animate={
+                      prefersReducedMotion ? undefined : { y: [0, -6, 0] }
+                    }
+                    transition={{
+                      duration: 4.5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="h-full w-full object-cover object-top"
                   />
                 ) : (
-                  /* Editorial Portrait Placeholder Frame (when no photo asset is supplied) */
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-lavender via-lavender to-[#CFC5F4] p-8 pb-20 text-center">
-                    <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-royal/80 bg-cream shadow-sm sm:h-32 sm:w-32">
-                      <span className="font-display text-4xl font-extrabold tracking-tight text-royal sm:text-5xl">
-                        PK<span className="text-coral">.</span>
-                      </span>
-                    </div>
-                    <p className="mt-4 font-hand text-2xl font-bold text-royal -rotate-2">
+                  <div className="flex flex-col items-center justify-center p-6 text-center">
+                    <span className="font-display text-5xl font-extrabold text-gradient-cyan">
+                      PK.
+                    </span>
+                    <span className="mt-2 text-xs font-semibold text-text-secondary">
                       {PROFILE.name}
-                    </p>
-                    <span className="mt-1 rounded-full border border-ink/15 bg-cream/85 px-3 py-0.5 text-xs font-semibold text-ink">
-                      {PROFILE.experienceYears} Experience
                     </span>
                   </div>
                 )}
               </div>
+            </motion.div>
 
-              {/* Hand-drawn Royal Blue Outline Overlapping Irregular Shape */}
-              <svg
-                viewBox="0 0 420 460"
-                fill="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-3 top-1 h-[calc(100%-3.5rem)] w-[calc(100%-1.5rem)] sm:inset-x-5 sm:w-[calc(100%-2.5rem)]"
-              >
-                <path
-                  d="M214 14 C 318 8, 398 76, 404 188 C 410 310, 344 434, 212 444 C 84 454, 14 364, 16 226 C 18 98, 102 20, 214 14 Z"
-                  stroke="#1746D1"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  strokeDasharray="10 0"
-                />
-              </svg>
-
-              {/* Slightly Rotated Cream Personal Information Card Overlay */}
-              <motion.div
-                initial={{ opacity: 0, y: 14, rotate: 3 }}
-                animate={{ opacity: 1, y: 0, rotate: 2 }}
-                transition={{ duration: 0.45, delay: 0.25 }}
-                className="relative z-20 mx-auto -mt-14 w-[94%] rounded-2xl border-2 border-ink bg-cream p-5 sticker-shadow sm:absolute sm:right-2 sm:bottom-0 sm:left-6 sm:mt-0 sm:w-auto sm:p-5"
-              >
-                {/* Small decorative tape accent */}
-                <div
-                  className="pointer-events-none absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-2 rounded-sm bg-yellow/85 border border-ink/15"
-                  aria-hidden="true"
-                />
-
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
-                      {PROFILE.name}
-                    </h2>
-                    <p className="text-xs font-semibold text-royal sm:text-sm">
-                      {PROFILE.designation}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1 rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-bold text-ink border border-ink/15">
-                    <MapPin size={11} />
-                    {PROFILE.location}
-                  </span>
-                </div>
-
-                <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-3">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-paper px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
-                  >
-                    <Mail size={13} className="text-coral" />
-                    <span className="truncate max-w-[190px] sm:max-w-none">
-                      {PROFILE.email}
-                    </span>
-                  </a>
-
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn Profile"
-                    className="inline-flex items-center gap-1 rounded-lg border border-ink/15 bg-paper px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
-                  >
-                    <Linkedin size={13} className="text-royal" />
-                    <span>LinkedIn</span>
-                  </a>
-
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
-                    className="inline-flex items-center gap-1 rounded-lg border border-ink/15 bg-paper px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
-                  >
-                    <Github size={13} className="text-ink" />
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </motion.div>
-            </div>
+            {/* Floating Technology Logos Surrounding Character */}
+            {HERO_ORBIT_TECH.map((tech, idx) => {
+              const pos = ORBIT_POSITIONS[idx];
+              return (
+                <motion.div
+                  key={tech}
+                  title={tech}
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: [0, idx % 2 === 0 ? -8 : 8, 0] }
+                  }
+                  transition={{
+                    duration: 3.6 + (idx % 3) * 0.6,
+                    delay: pos.delay * 0.35,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  style={{
+                    top: pos.top,
+                    bottom: pos.bottom,
+                    left: pos.left,
+                    right: pos.right,
+                  }}
+                  className="soft-card absolute z-20 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-text sm:px-3.5 sm:py-2"
+                >
+                  <TechIcon name={tech} size={17} />
+                  <span className="hidden sm:inline">{tech}</span>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       </div>

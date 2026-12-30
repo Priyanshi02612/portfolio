@@ -24,32 +24,32 @@ function DomainPreview({
   size?: 'compact' | 'large';
 }) {
   const { visualKind, title, subtitle } = project;
-  const padClass = size === 'large' ? 'p-5 sm:p-6' : 'p-4 sm:p-5';
+  const padClass = size === 'large' ? 'p-5 sm:p-6' : 'p-4';
 
   switch (visualKind) {
     case 'madchef':
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <ChefHat size={13} className="text-royal" />
-              <span>Food Cost &amp; Payment Engine</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <ChefHat size={13} className="text-cyan" />
+              <span>Food Cost &amp; Stripe</span>
             </div>
-            <span className="rounded-md bg-lavender px-2 py-0.5 font-mono text-[10px] font-bold text-royal">
-              Stripe · Prisma · Cron
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
+              Prisma · Cron
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
-            {['Menu Costing', 'Payment Intents', 'Retry Cron'].map((panel) => (
+          <div className="mt-3.5 grid grid-cols-3 gap-2">
+            {['Menu Costing', 'Commission', 'Retry Cron'].map((panel) => (
               <div
                 key={panel}
-                className="rounded-xl border border-ink/10 bg-cream/70 p-3"
+                className="rounded-xl border border-border bg-surface p-2.5"
               >
-                <div className="h-1.5 w-8 rounded-full bg-royal/65" />
-                <div className="mt-2 truncate text-[11px] font-bold text-ink">
+                <div className="gradient-cyan-blue h-1.5 w-7 rounded-full" />
+                <div className="mt-2 truncate text-[10px] font-bold text-text">
                   {panel}
                 </div>
-                <div className="mt-1.5 h-1.5 w-full rounded-full bg-ink/10" />
+                <div className="mt-1.5 h-1.5 w-full rounded-full bg-deco/60" />
               </div>
             ))}
           </div>
@@ -60,25 +60,23 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <BellRing size={13} className="text-coral" />
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <BellRing size={13} className="text-cyan" />
               <span>Chrome Extension</span>
             </div>
-            <span className="rounded-md bg-coral/15 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
-              Target Price Alerts
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
+              Price Alerts
             </span>
           </div>
-          <div className="mt-4 space-y-2.5">
-            <div className="flex items-center gap-3 rounded-xl border border-ink/10 bg-cream/75 p-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-coral/20 text-coral">
-                <BellRing size={16} />
+          <div className="mt-3.5 flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan/12 text-cyan">
+              <BellRing size={16} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-bold text-text">
+                Target Price Watchlist
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-bold text-ink">
-                  Automated Price Watchlist
-                </div>
-                <div className="mt-1.5 h-1.5 w-3/4 rounded-full bg-ink/12" />
-              </div>
+              <div className="mt-1.5 h-1.5 w-3/4 rounded-full bg-deco/70" />
             </div>
           </div>
         </div>
@@ -88,30 +86,24 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <FileText size={13} className="text-royal" />
-              <span>Smart Invoicing &amp; Stock</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <FileText size={13} className="text-cyan" />
+              <span>Smart Invoicing</span>
             </div>
-            <span className="rounded-md bg-yellow/60 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
               Next.js · NestJS
             </span>
           </div>
-          <div className="mt-4 rounded-xl border border-ink/10 bg-cream/75 p-3.5">
-            <div className="flex items-center justify-between border-b border-ink/10 pb-2">
-              <span className="text-[11px] font-bold text-ink">
-                Invoice &amp; Inventory Ledger
+          <div className="mt-3.5 rounded-xl border border-border bg-surface p-3">
+            <div className="flex items-center justify-between border-b border-border pb-1.5">
+              <span className="text-[11px] font-bold text-text">
+                Invoice &amp; Stock Ledger
               </span>
-              <span className="h-2 w-2 rounded-full bg-royal" />
+              <span className="h-2 w-2 rounded-full bg-cyan" />
             </div>
-            <div className="mt-2.5 space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-1/3 rounded-full bg-ink/12" />
-                <div className="h-2 w-1/2 rounded-full bg-lavender" />
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-1/2 rounded-full bg-ink/12" />
-                <div className="h-2 w-1/4 rounded-full bg-lime" />
-              </div>
+            <div className="mt-2 space-y-1.5">
+              <div className="h-2 w-2/3 rounded-full bg-deco/70" />
+              <div className="h-2 w-1/2 rounded-full bg-cyan/25" />
             </div>
           </div>
         </div>
@@ -121,28 +113,24 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <UtensilsCrossed size={13} className="text-royal" />
-              <span>Marketplace &amp; Owner Console</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <UtensilsCrossed size={13} className="text-cyan" />
+              <span>Marketplace</span>
             </div>
-            <span className="rounded-md bg-lime/70 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
               Prisma · MongoDB
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-ink/10 bg-cream/75 p-3">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">
-                Search &amp; Menus
-              </div>
-              <div className="mt-2 h-2 w-3/4 rounded-full bg-royal/40" />
-              <div className="mt-1.5 h-2 w-1/2 rounded-full bg-ink/10" />
+          <div className="mt-3.5 grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-border bg-surface p-2.5">
+              <div className="text-[10px] font-bold text-text">Discovery</div>
+              <div className="mt-2 h-1.5 w-3/4 rounded-full bg-cyan/40" />
             </div>
-            <div className="rounded-xl border border-ink/10 bg-cream/75 p-3">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-royal">
-                Orders &amp; Analytics
+            <div className="rounded-xl border border-border bg-surface p-2.5">
+              <div className="text-[10px] font-bold text-cyan">
+                Owner Console
               </div>
-              <div className="mt-2 h-2 w-2/3 rounded-full bg-ink/12" />
-              <div className="mt-1.5 h-2 w-4/5 rounded-full bg-lime" />
+              <div className="mt-2 h-1.5 w-4/5 rounded-full bg-deco/70" />
             </div>
           </div>
         </div>
@@ -152,23 +140,22 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <LayoutGrid size={13} className="text-royal" />
-              <span>Role-Based Workspace</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <LayoutGrid size={13} className="text-cyan" />
+              <span>Role Workspace</span>
             </div>
-            <span className="rounded-md bg-lavender px-2 py-0.5 font-mono text-[10px] font-bold text-royal">
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
               Pusher Live
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {['Admin', 'Team Lead', 'Employee'].map((role) => (
+          <div className="mt-3.5 grid grid-cols-3 gap-2">
+            {['Admin', 'Lead', 'Staff'].map((role) => (
               <div
                 key={role}
-                className="rounded-xl border border-ink/10 bg-cream/75 p-2.5"
+                className="rounded-xl border border-border bg-surface p-2"
               >
-                <div className="text-[10px] font-bold text-ink">{role}</div>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-royal/35" />
-                <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-ink/10" />
+                <div className="text-[10px] font-bold text-text">{role}</div>
+                <div className="mt-1.5 h-1.5 w-full rounded-full bg-cyan/35" />
               </div>
             ))}
           </div>
@@ -179,26 +166,22 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <CalendarClock size={13} className="text-royal" />
-              <span>Appointment System</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <CalendarClock size={13} className="text-cyan" />
+              <span>Appointments</span>
             </div>
-            <span className="rounded-md bg-lime/65 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
-              React · Chakra UI
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
+              Chakra UI
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-ink/10 bg-cream/75 p-3">
-              <div className="text-[10px] font-bold text-ink">
-                Patient Booking
-              </div>
-              <div className="mt-2 h-1.5 w-4/5 rounded-full bg-royal/40" />
+          <div className="mt-3.5 grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-border bg-surface p-2.5">
+              <div className="text-[10px] font-bold text-text">Patients</div>
+              <div className="mt-1.5 h-1.5 w-4/5 rounded-full bg-cyan/40" />
             </div>
-            <div className="rounded-xl border border-ink/10 bg-cream/75 p-3">
-              <div className="text-[10px] font-bold text-ink">
-                Doctor &amp; Admin
-              </div>
-              <div className="mt-2 h-1.5 w-3/4 rounded-full bg-ink/12" />
+            <div className="rounded-xl border border-border bg-surface p-2.5">
+              <div className="text-[10px] font-bold text-text">Doctors</div>
+              <div className="mt-1.5 h-1.5 w-3/4 rounded-full bg-deco/70" />
             </div>
           </div>
         </div>
@@ -208,22 +191,22 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <ShoppingBag size={13} className="text-coral" />
-              <span>E-Commerce Storefront</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <ShoppingBag size={13} className="text-cyan" />
+              <span>Storefront</span>
             </div>
-            <span className="rounded-md bg-yellow/65 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
               Cart · Stripe
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-3.5 grid grid-cols-3 gap-2">
             {['Catalog', 'Wishlist', 'Checkout'].map((step) => (
               <div
                 key={step}
-                className="rounded-xl border border-ink/10 bg-cream/75 p-2.5"
+                className="rounded-xl border border-border bg-surface p-2"
               >
-                <div className="text-[10px] font-bold text-ink">{step}</div>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-coral/45" />
+                <div className="text-[10px] font-bold text-text">{step}</div>
+                <div className="mt-1.5 h-1.5 w-full rounded-full bg-cyan/35" />
               </div>
             ))}
           </div>
@@ -235,22 +218,19 @@ function DomainPreview({
       return (
         <div className={`flex h-full flex-col justify-between ${padClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-cream px-2.5 py-1 text-[11px] font-bold text-ink">
-              <Wallet size={13} className="text-royal" />
-              <span>Responsive Expense UI</span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-text">
+              <Wallet size={13} className="text-cyan" />
+              <span>Expense UI</span>
             </div>
-            <span className="rounded-md bg-yellow/65 px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
+            <span className="rounded-md bg-cyan/12 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan">
               React · Bootstrap
             </span>
           </div>
-          <div className="mt-4 rounded-xl border border-ink/10 bg-cream/75 p-3">
-            <div className="text-[11px] font-bold text-ink">
+          <div className="mt-3.5 rounded-xl border border-border bg-surface p-2.5">
+            <div className="text-[11px] font-bold text-text">
               {title} — {subtitle}
             </div>
-            <div className="mt-2 flex gap-2">
-              <div className="h-2 w-1/3 rounded-full bg-royal/40" />
-              <div className="h-2 w-1/2 rounded-full bg-ink/12" />
-            </div>
+            <div className="mt-2 h-1.5 w-2/3 rounded-full bg-cyan/35" />
           </div>
         </div>
       );
@@ -264,34 +244,34 @@ export function ProjectPreviewFrame({
 }: ProjectPreviewFrameProps) {
   return (
     <div
-      className={`group/preview relative overflow-hidden rounded-2xl border-2 border-ink/85 bg-paper shadow-[0_6px_16px_-6px_rgba(23,23,23,0.14)] ${className}`}
+      className={`group/preview relative overflow-hidden rounded-2xl border border-border bg-surface-subtle ${className}`}
     >
       {/* Browser Frame Header */}
-      <div className="flex items-center justify-between border-b border-ink/15 bg-cream px-3.5 py-2">
+      <div className="flex items-center justify-between border-b border-border bg-surface px-3.5 py-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-coral/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow" />
-          <span className="h-2.5 w-2.5 rounded-full bg-lime" />
+          <span className="h-2 w-2 rounded-full bg-cyan/55" />
+          <span className="h-2 w-2 rounded-full bg-blue/55" />
+          <span className="h-2 w-2 rounded-full bg-border" />
         </div>
-        <span className="truncate font-mono text-[10px] font-medium text-ink-muted">
+        <span className="truncate font-mono text-[10px] text-text-secondary">
           {project.title.toLowerCase().replace(/\s+/g, '-')}.app
         </span>
       </div>
 
-      <div className="transition-transform duration-300 ease-out group-hover:scale-[1.02]">
+      <div className="transition-transform duration-300 ease-out group-hover:scale-[1.03]">
         {project.screenshotUrl ? (
           <img
             src={project.screenshotUrl}
             alt={`${project.title} — ${project.subtitle} screenshot`}
             loading="lazy"
             className={`w-full object-cover ${
-              size === 'large' ? 'h-56 sm:h-64' : 'h-48 sm:h-52'
+              size === 'large' ? 'h-56 sm:h-64' : 'h-44 sm:h-48'
             }`}
           />
         ) : (
           <div
             className={
-              size === 'large' ? 'min-h-[185px] sm:min-h-[210px]' : 'min-h-[155px]'
+              size === 'large' ? 'min-h-[180px] sm:min-h-[205px]' : 'min-h-[144px]'
             }
           >
             <DomainPreview project={project} size={size} />

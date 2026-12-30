@@ -1,17 +1,33 @@
 import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { ContactSection } from './components/ContactSection';
-import { ExperienceEducationSkillsSection } from './components/ExperienceEducationSkillsSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { FloatingBubbles } from './components/FloatingBubbles';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ScrollProgress } from './components/ScrollProgress';
+import { SkillsSection } from './components/SkillsSection';
+import { TechMarquee } from './components/TechMarquee';
 import { PROJECTS } from './data/portfolio';
 import type { ProjectItem } from './types/portfolio';
+import { setLenisInstance, smoothScrollTo } from './utils/lenisScroll';
+
+function getInitialTheme(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = localStorage.getItem('pk-theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch {
+    return false;
+  }
+}
 
 function getProjectFromLocation(): ProjectItem | null {
   if (typeof window === 'undefined') return null;
@@ -23,9 +39,58 @@ function getProjectFromLocation(): ProjectItem | null {
 }
 
 export default function App() {
+  const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
   const [activeCaseStudy, setActiveCaseStudy] = useState<ProjectItem | null>(
     getProjectFromLocation,
   );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      localStorage.setItem('pk-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('pk-theme', 'light');
+    }
+  }, [isDark]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) {
+      setLenisInstance(null);
+      return;
+    }
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      allowNestedScroll: true,
+      anchors: {
+        offset: -88,
+      },
+    });
+
+    setLenisInstance(lenis);
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        lenis.destroy();
+        setLenisInstance(null);
+      }
+    };
+
+    motionQuery.addEventListener('change', handleMotionChange);
+
+    return () => {
+      motionQuery.removeEventListener('change', handleMotionChange);
+      lenis.destroy();
+      setLenisInstance(null);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -41,71 +106,70 @@ export default function App() {
   };
 
   const navigateBackToSection = (sectionId: string) => {
-    window.history.pushState(null, '', sectionId === 'home' ? '/' : `/#${sectionId}`);
+    window.history.pushState(
+      null,
+      '',
+      sectionId === 'home' ? '/' : `/#${sectionId}`,
+    );
     setActiveCaseStudy(null);
     window.requestAnimationFrame(() => {
       setTimeout(() => {
         if (sectionId === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          smoothScrollTo(0);
           return;
         }
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        smoothScrollTo(`#${sectionId}`);
       }, 60);
     });
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="paper-bg relative min-h-screen text-ink selection:bg-yellow/75 selection:text-ink">
-        <div
-          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[1]"
-          aria-hidden="true"
+      <div className="relative min-h-screen bg-bg text-text selection:bg-cyan/20 selection:text-text">
+        <FloatingBubbles />
+        <ScrollProgress />
+
+        <a
+          href="#main-content"
+          className="gradient-cyan-blue sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Skip to main content
+        </a>
+
+        <Navbar
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          isCaseStudyView={Boolean(activeCaseStudy)}
+          onNavigateHomeSection={navigateBackToSection}
         />
 
-        <div className="relative z-10">
-          <ScrollProgress />
+        <main id="main-content" className="relative z-10">
+          <AnimatePresence mode="wait">
+            {activeCaseStudy ? (
+              <CaseStudyPage
+                key={activeCaseStudy.id}
+                project={activeCaseStudy}
+                onBack={() => navigateBackToSection('work')}
+                onSelectProject={openCaseStudy}
+              />
+            ) : (
+              <div key="home-view">
+                <Hero />
+                <TechMarquee />
+                <AboutSection />
+                <ExperienceSection />
+                <SkillsSection />
+                <ProjectsSection onOpenCaseStudy={openCaseStudy} />
+                <ContactSection />
+              </div>
+            )}
+          </AnimatePresence>
+        </main>
 
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:border-2 focus:border-ink focus:bg-royal focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
-          >
-            Skip to main content
-          </a>
-
-          <Navbar
-            isCaseStudyView={Boolean(activeCaseStudy)}
-            onNavigateHomeSection={navigateBackToSection}
-          />
-
-          <main id="main-content">
-            <AnimatePresence mode="wait">
-              {activeCaseStudy ? (
-                <CaseStudyPage
-                  key={activeCaseStudy.id}
-                  project={activeCaseStudy}
-                  onBack={() => navigateBackToSection('work')}
-                  onSelectProject={openCaseStudy}
-                />
-              ) : (
-                <div key="home-view">
-                  <Hero />
-                  <AboutSection />
-                  <CapabilitiesSection />
-                  <ProjectsSection onOpenCaseStudy={openCaseStudy} />
-                  <ExperienceEducationSkillsSection />
-                  <ContactSection />
-                </div>
-              )}
-            </AnimatePresence>
-          </main>
-
-          <Footer />
-        </div>
+        <Footer
+          isCaseStudyView={Boolean(activeCaseStudy)}
+          onNavigateHomeSection={navigateBackToSection}
+        />
       </div>
     </MotionConfig>
   );

@@ -19,16 +19,6 @@ export type ProjectVisualKind =
   | 'swiftcart'
   | 'cashflowcanvas';
 
-export type ProjectPastelTheme =
-  | 'lavender'
-  | 'yellow'
-  | 'lime'
-  | 'coral'
-  | 'mint'
-  | 'sky'
-  | 'peach'
-  | 'butter';
-
 export interface ProjectChallenge {
   challenge: string;
   solution: string;
@@ -62,44 +52,82 @@ export interface ProjectItem {
   githubUrl?: string;
   screenshotUrl?: string;
   visualKind: ProjectVisualKind;
-  pastelTheme: ProjectPastelTheme;
   caseStudy: ProjectCaseStudy;
 }
 
-export interface ExperienceKeyProject {
+export type EngagementType =
+  | 'Project-Based Collaboration'
+  | 'Full-Time'
+  | 'Internship';
+
+export interface ExperienceAssociatedProject {
   title: string;
   subtitle: string;
-  highlights: string[];
+  highlights?: string[];
+}
+
+export interface ExperienceRoleEntry {
+  id: string;
+  position: string;
+  engagementType: EngagementType;
+  startDate: string;
+  endDate: string;
+  periodDisplay: string;
+  durationOverride?: string;
+  isCurrent?: boolean;
+  statusLabel?: string;
+  description?: string;
+  responsibilities: string[];
+  technologies: string[];
+  associatedProjects: ExperienceAssociatedProject[];
+}
+
+export interface CompanyExperience {
+  id: string;
+  companyName: string;
+  companyLogo?: string;
+  companyInitials: string;
+  companyWebsite: string;
+  location?: string;
+  overallStartDate: string;
+  overallEndDate: string;
+  overallPeriodDisplay?: string;
+  totalDurationOverride?: string;
+  isCurrent?: boolean;
+  statusLabel?: string;
+  roles: ExperienceRoleEntry[];
 }
 
 export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
+  companyUrl?: string;
+  logoUrl?: string;
   period: string;
+  startDate?: string;
+  isCurrent?: boolean;
+  statusLabel?: string;
   employmentType: string;
-  location: string;
+  location?: string;
   summary: string;
-  dotColor: string;
   technologies: string[];
   responsibilities: string[];
   contributions: string[];
   achievements: string[];
-  keyProjects: ExperienceKeyProject[];
+  keyProjects: ExperienceAssociatedProject[];
+}
+
+export interface SkillItem {
+  name: string;
+  tooltip: string;
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
-  accentColor: string;
-  items: string[];
-}
-
-export interface CapabilityItem {
-  id: string;
-  title: string;
   description: string;
-  pastelColor: string;
+  items: SkillItem[];
 }
 
 export interface EducationItem {
@@ -108,4 +136,5 @@ export interface EducationItem {
   location: string;
   period: string;
   graduationYear: string;
+  description: string;
 }
